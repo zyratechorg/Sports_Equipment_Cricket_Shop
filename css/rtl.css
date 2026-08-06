@@ -1,0 +1,112 @@
+/* --- RTL Layout Overrides --- */
+
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] .brand-logo {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .nav-menu {
+  margin-right: auto;
+  margin-left: unset;
+}
+@media (max-width: 991px) {
+  [dir="rtl"] .nav-menu {
+    right: unset;
+    left: -100%;
+    border-left: none;
+    border-right: 1px solid var(--border-color);
+    transition: left var(--transition-normal);
+  }
+  [dir="rtl"] .nav-menu.active {
+    right: unset;
+    left: 0;
+  }
+}
+
+[dir="rtl"] .footer-links a::before {
+  content: '←';
+  transform: translateX(8px);
+}
+[dir="rtl"] .footer-links a:hover {
+  transform: translateX(-4px);
+}
+[dir="rtl"] .footer-links a:hover::before {
+  transform: translateX(0);
+}
+
+[dir="rtl"] .form-label-premium {
+  left: unset;
+  right: 20px;
+}
+[dir="rtl"] .form-control-premium:focus ~ .form-label-premium,
+[dir="rtl"] .form-control-premium:not(:placeholder-shown) ~ .form-label-premium {
+  left: unset;
+  right: 14px;
+}
+
+[dir="rtl"] .select-wrapper-premium::after {
+  right: unset;
+  left: 20px;
+}
+
+[dir="rtl"] .marquee-content {
+  animation: marquee-rtl 25s linear infinite;
+}
+@keyframes marquee-rtl {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(50%); }
+}
+
+[dir="rtl"] .product-badge {
+  left: unset;
+  right: 15px;
+}
+
+[dir="rtl"] .product-card:hover .product-actions {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+[dir="rtl"] .btn-add-cart {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .sport-card-btn {
+  flex-direction: row-reverse;
+}
+[dir="rtl"] .sport-card-btn span {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .sport-card-btn:hover span {
+  transform: scaleX(-1) translateX(4px);
+}
+
+/* Shop filtering sidebars */
+[dir="rtl"] .filter-sidebar {
+  border-right: none;
+  border-left: 1px solid var(--border-color);
+}
+[dir="rtl"] .form-check {
+  padding-left: 0;
+  padding-right: 1.5em;
+}
+[dir="rtl"] .form-check-input {
+  float: right;
+  margin-right: -1.5em;
+  margin-left: 0;
+}
+
+/* Contact information list icons */
+[dir="rtl"] .contact-list-icon {
+  margin-right: 0;
+  margin-left: 15px;
+}
+
+/* Accordion symbols */
+[dir="rtl"] .accordion-button::after {
+  margin-left: 0;
+  margin-right: auto;
+}

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detailed specs for SS Gladiator Willow Bat. Handcrafted cricket gear built for professional power, balance, and stroke impact.">
+  <title>SS Gladiator English Willow Bat | Sports Arena</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/rtl.css">
+  
+  <style>
+    /* Specific product details magnifying zoom container */
+    .details-img-zoom-container {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+    .details-main-img {
+      max-height: 90%;
+      max-width: 90%;
+      object-fit: contain;
+      transition: transform 0.1s ease-out;
+      transform-origin: center center;
+    }
+    
+    .details-thumbs-wrapper {
+      display: flex;
+      gap: 12px;
+      margin-top: 15px;
+    }
+    .details-thumb {
+      width: 80px;
+      height: 80px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      background-color: var(--bg-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      transition: border-color var(--transition-fast), transform var(--transition-fast);
+    }
+    .details-thumb img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .details-thumb.active {
+      border-color: var(--accent-primary);
+      transform: scale(1.05);
+    }
+    [data-theme="light"] .details-thumb.active {
+      border-color: var(--accent-secondary);
+    }
+
+    /* Option Selector buttons */
+    .size-select-btn, .color-select-btn {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+    .size-select-btn.active, .size-select-btn:hover {
+      background-color: var(--accent-primary);
+      color: #000;
+      border-color: var(--accent-primary);
+    }
+    .color-select-btn.active {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 8px rgba(var(--accent-primary-rgb), 0.5);
+    }
+    
+    /* Specs and Reviews Tabs layout */
+    .tab-nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      cursor: pointer;
+      position: relative;
+    }
+    .tab-nav-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background-color: var(--accent-primary);
+      transition: width var(--transition-normal);
+    }
+    .tab-nav-btn.active {
+      color: var(--text-primary);
+    }
+    .tab-nav-btn.active::after {
+      width: 100%;
+    }
+    .details-tab-pane {
+      display: none;
+      padding-top: 30px;
+    }
+    .details-tab-pane.active {
+      display: block;
+      animation: fadeUp 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header-main">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        SPORTS<span>ARENA</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item dropdown">
+            <a href="index.html" class="nav-link">Home <i class="bi bi-chevron-down ms-1" style="font-size: 0.8em;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="index.html">Home 1</a></li>
+              <li><a class="dropdown-item" href="home-2.html">Home 2</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li><a href="team-kits.html" class="nav-link">Team Kits</a></li>
+          <li><a href="brands.html" class="nav-link">Brands</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <!-- Mobile Action Icons (Inside Menu) -->
+          <li class="nav-item d-lg-none mt-4 pt-3 border-top border-color">
+            <div class="d-flex gap-3 px-3">
+              <button class="btn-icon theme-toggle-btn" aria-label="Toggle Theme">
+                <i class="bi bi-sun-fill theme-icon-light"></i>
+                <i class="bi bi-moon-fill theme-icon-dark"></i>
+              </button>
+              
+              <button class="btn-icon" aria-label="Open Cart" onclick="window.showToast('Cart features are under construction', 'info')">
+                <i class="bi bi-bag-fill"></i>
+                <span class="badge-count cart-count">0</span>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Theme Toggle -->
+        <button class="btn-icon theme-toggle-btn d-none d-lg-flex" aria-label="Toggle Theme">
+          <i class="bi bi-sun-fill theme-icon-light"></i>
+          <i class="bi bi-moon-fill theme-icon-dark"></i>
+        </button>
+        
+        <!-- Cart Trigger -->
+        <button class="btn-icon d-none d-lg-flex" aria-label="Open Cart" onclick="window.showToast('Cart features are under construction', 'info')">
+          <i class="bi bi-bag-fill"></i>
+          <span class="badge-count cart-count">0</span>
+        </button>
+        
+        <!-- Mobile Menu Toggle -->
+        <button class="btn-icon mobile-nav-toggle bi bi-list d-lg-none" aria-label="Toggle Menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main style="margin-top: 90px;">
+
+    <!-- BREADCRUMBS -->
+    <section class="py-3" style="background-color: var(--bg-secondary); border-bottom: 1px solid var(--border-color);">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb m-0" style="background: none; font-size: 0.85rem;">
+            <li class="breadcrumb-item"><a href="index.html" style="color: var(--text-secondary);">Home</a></li>
+            <li class="breadcrumb-item"><a href="shop.html" style="color: var(--text-secondary);">Shop</a></li>
+            <li class="breadcrumb-item"><a href="shop.html?sport=cricket" style="color: var(--text-secondary);">Cricket</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">SS Gladiator Cricket Bat</li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- PRODUCT DISPLAY SECTION -->
+    <section class="section-padding" style="background-color: var(--bg-primary);">
+      <div class="container">
+        <div class="row g-5">
+          
+          <!-- LEFT IMAGE COLUMN -->
+          <div class="col-lg-6">
+            <div class="details-img-zoom-container">
+              <img src="assets/images/cricket.png" alt="Featured SS Gladiator English Willow Bat main shot" class="details-main-img" id="details-main-img">
+            </div>
+            
+            <div class="details-thumbs-wrapper">
+              <div class="details-thumb active" data-src="assets/images/cricket.png">
+                <img src="assets/images/cricket.png" alt="Thumbnail 1">
+              </div>
+              <div class="details-thumb" data-src="assets/images/football.png">
+                <img src="assets/images/football.png" alt="Thumbnail 2 (Cleats)">
+              </div>
+              <div class="details-thumb" data-src="assets/images/badminton.png">
+                <img src="assets/images/badminton.png" alt="Thumbnail 3 (Rackets)">
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT PRODUCT INFO COLUMN -->
+          <div class="col-lg-6 stagger-container reveal active">
+            <span class="product-category reveal">CRICKET DISCIPLINE</span>
+            <h1 class="h2 fw-black text-white text-uppercase mt-2 mb-3 reveal" style="font-family: var(--font-display); font-size: 2.2rem;">SS Gladiator English Willow Bat</h1>
+            
+            <!-- Rating -->
+            <div class="product-rating mb-3 reveal">
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+              <span class="text-secondary">(5.0 Rating based on 45 reviews)</span>
+            </div>
+
+            <!-- Price -->
+            <div class="mb-4 reveal">
+              <span class="price-current h2 text-transparent bg-clip-text" style="background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">$299.99</span>
+              <span class="price-old h5 ms-2 text-muted text-decoration-line-through">$349.99</span>
+            </div>
+
+            <p class="text-secondary mb-4 reveal">
+              Hand-carved from premium Grade 1 English Willow. Engineered with a substantial wood spine, massive sweet spot width, and shock-resistant 9-piece Singapore cane handle. Delivers supreme power control for defensive strokes and perimeter clears.
+            </p>
+
+            <!-- Custom Options Form -->
+            <div class="border-top border-color pt-4 mb-4 reveal">
+              <!-- Size Select -->
+              <div class="mb-3">
+                <h4 class="text-uppercase text-muted" style="font-size: 0.8rem; letter-spacing: 0.1em; margin-bottom: 10px;">Select Blade Size</h4>
+                <div class="d-flex gap-2">
+                  <button class="size-select-btn active">Short Handle (SH)</button>
+                  <button class="size-select-btn">Harrow (H)</button>
+                  <button class="size-select-btn">Size 6</button>
+                </div>
+              </div>
+
+              <!-- Color Accent Select -->
+              <div class="mb-4">
+                <h4 class="text-uppercase text-muted" style="font-size: 0.8rem; letter-spacing: 0.1em; margin-bottom: 10px;">Handle Grip Color</h4>
+                <div class="d-flex gap-2">
+                  <button class="color-select-btn active" style="background-color: #e2f857; width: 35px; height: 35px; border-radius: 50%; padding: 0;" title="Neon Volt"></button>
+                  <button class="color-select-btn" style="background-color: #ff4800; width: 35px; height: 35px; border-radius: 50%; padding: 0;" title="Electric Orange"></button>
+                  <button class="color-select-btn" style="background-color: #111; width: 35px; height: 35px; border-radius: 50%; padding: 0;" title="Matte Black"></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cart Addition controls -->
+            <div class="d-flex align-items-center gap-3 reveal">
+              <div class="d-flex border-color rounded" style="background: var(--bg-tertiary);">
+                <button class="btn btn-dark py-2 px-3 border-0 quantity-minus" style="border-radius: 4px 0 0 4px; background: none; color: var(--text-primary);"><i class="bi bi-dash"></i></button>
+                <input type="number" class="form-control text-center bg-transparent border-0 text-white quantity-input" value="1" min="1" style="width: 50px; font-weight: bold;" readonly>
+                <button class="btn btn-dark py-2 px-3 border-0 quantity-plus" style="border-radius: 0 4px 4px 0; background: none; color: var(--text-primary);"><i class="bi bi-plus"></i></button>
+              </div>
+              
+              <button class="btn-premium btn-volt flex-grow-1 justify-content-center" onclick="const q = parseInt(document.querySelector('.quantity-input').value); window.miniCart.addItem('p1', 'SS Gladiator Cricket Bat', 299.99, 'assets/images/cricket.png', q)">
+                Add to Cart <i class="bi bi-bag-plus-fill"></i>
+              </button>
+            </div>
+            
+            <div class="mt-4 text-secondary reveal" style="font-size: 0.85rem;">
+              <span><i class="bi bi-shield-lock-fill text-success me-2"></i> 100% Genuine Certified brand warranty</span> <br>
+              <span><i class="bi bi-truck text-success me-2"></i> Free secure shipping on orders over $150</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- SPECIFICATIONS & REVIEWS TABS -->
+        <div class="row mt-5 pt-5 border-top border-color">
+          <div class="col-12">
+            <div class="d-flex border-bottom border-color gap-4">
+              <button class="tab-nav-btn active" data-tab="specs">Specifications</button>
+              <button class="tab-nav-btn" data-tab="reviews">Reviews (45)</button>
+            </div>
+
+            <!-- Tab: Specs -->
+            <div class="details-tab-pane active" id="tab-specs">
+              <div class="row">
+                <div class="col-md-6">
+                  <table class="table table-striped table-bordered" style="--bs-table-bg: var(--bg-secondary); border-color: var(--border-color); font-size: 0.95rem;">
+                    <tbody>
+                      <tr>
+                        <td class="text-muted fw-bold">Willow Type</td>
+                        <td>Grade 1 Premium English Willow</td>
+                      </tr>
+                      <tr>
+                        <td class="text-muted fw-bold">Handle Structure</td>
+                        <td>9-Piece Singapore Cane handle for maximum shock absorption</td>
+                      </tr>
+                      <tr>
+                        <td class="text-muted fw-bold">Edge Profile</td>
+                        <td>38mm - 40mm thickness rims</td>
+                      </tr>
+                      <tr>
+                        <td class="text-muted fw-bold">Weight Class</td>
+                        <td>2.8 lb - 2.10 lb (Lightweight swing feel)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="col-md-6 text-secondary">
+                  <p>Each SS Gladiator bat is individually hand pressed to guarantee high density grain alignment. Includes a pre-applied scuff sheet and protective toe guard base.</p>
+                  <p>Recommended for competitive league matches and club players demanding heavy hitting stroke responses and perimeter clearance.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab: Reviews -->
+            <div class="details-tab-pane" id="tab-reviews">
+              <div class="d-flex flex-column gap-4">
+                <div class="glass-panel p-4">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h4 style="font-size: 1rem; font-weight: 700;" class="m-0">David K. (Verified Buyer)</h4>
+                    <span class="text-warning"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
+                  </div>
+                  <p class="text-secondary m-0" style="font-size: 0.9rem;">"Phenomenal ping off the blade. I selected the short handle size and it has a perfect pick up weight. Scored a century in my second match with it."</p>
+                </div>
+
+                <div class="glass-panel p-4">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h4 style="font-size: 1rem; font-weight: 700;" class="m-0">Stuart M. (Verified Buyer)</h4>
+                    <span class="text-warning"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></span>
+                  </div>
+                  <p class="text-secondary m-0" style="font-size: 0.9rem;">"Solid balance. The cane handle really absorbs the sting when facing fast bowlers. Recommended!"</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-main">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a href="index.html" class="brand-logo">
+            SPORTS<span>ARENA</span>
+          </a>
+          <p class="footer-brand-desc">
+            We engineer elite sports gear and team sublimation wear. Empowering world-class athletes to break boundaries.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-icon" aria-label="Youtube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h3 class="footer-title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Categories</a></li>
+            <li><a href="team-kits.html">Sublimation Designer</a></li>
+            <li><a href="brands.html">Sponsored Brands</a></li>
+            <li><a href="about.html">About Team</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h3 class="footer-title">Inner Pages</h3>
+          <ul class="footer-links">
+            <li><a href="product-details.html">Product Specs</a></li>
+            <li><a href="contact.html">Store Finder</a></li>
+            <li><a href="coming-soon.html">Coming Soon</a></li>
+            <li><a href="404.html">404 Screen</a></li>
+            <li><a href="home-2.html">Home Alternate</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <h3 class="footer-title">Newsletter</h3>
+          <p class="footer-newsletter-text">Join the elite list. Subscribe to receive updates about custom gear drops and new arrivals.</p>
+          <form onsubmit="event.preventDefault(); window.showToast('Subscribed!', 'success'); this.reset();" class="d-flex gap-2">
+            <div class="form-group-premium m-0 flex-grow-1">
+              <input type="email" class="form-control-premium p-3" placeholder=" " required style="height: 48px;">
+              <label class="form-label-premium" style="top: 24px;">Your Email Address</label>
+            </div>
+            <button type="submit" class="btn-premium btn-volt" style="height: 48px; width: 50px; justify-content: center; padding: 0;">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="m-0">© 2026 Sports Arena. All Rights Reserved.</p>
+        
+        <div class="footer-bottom-links">
+          <div class="lang-switcher">
+            <select aria-label="Language Selector" onchange="document.documentElement.setAttribute('dir', this.value === 'ar' ? 'rtl' : 'ltr')">
+              <option value="en">English (LTR)</option>
+              <option value="ar">العربية (RTL)</option>
+            </select>
+          </div>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

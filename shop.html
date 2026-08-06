@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop elite athletic gear - browse English Willow bats, football shoes, match balls, and gym weights. Fast shipping.">
+  <title>Elite Performance Shop | Sports Arena</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/rtl.css">
+  
+  <style>
+    /* Specific styles for Shop layout */
+    .filter-sidebar {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 24px;
+      position: sticky;
+      top: 110px;
+    }
+    .filter-title-sub {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 15px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .view-toggle-list-grid .btn-icon.active {
+      background-color: var(--accent-primary);
+      color: var(--bg-primary);
+      border-color: var(--accent-primary);
+    }
+    /* List View overrides */
+    .list-view-active .shop-product-col {
+      width: 100% !important;
+    }
+    .list-view-active .product-card {
+      flex-direction: row;
+      height: auto;
+      align-items: center;
+    }
+    .list-view-active .product-image-container {
+      width: 250px;
+      height: 200px;
+      flex-shrink: 0;
+    }
+    .list-view-active .product-info {
+      padding: 24px;
+    }
+    @media (max-width: 576px) {
+      .list-view-active .product-card {
+        flex-direction: column;
+      }
+      .list-view-active .product-image-container {
+        width: 100%;
+      }
+    }
+    .fade-in-entry {
+      animation: fadeUp 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header-main">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        SPORTS<span>ARENA</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item dropdown">
+            <a href="index.html" class="nav-link">Home <i class="bi bi-chevron-down ms-1" style="font-size: 0.8em;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="index.html">Home 1</a></li>
+              <li><a class="dropdown-item" href="home-2.html">Home 2</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="shop.html" class="nav-link active">Shop</a></li>
+          <li><a href="team-kits.html" class="nav-link">Team Kits</a></li>
+          <li><a href="brands.html" class="nav-link">Brands</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <!-- Mobile Action Icons (Inside Menu) -->
+          <li class="nav-item d-lg-none mt-4 pt-3 border-top border-color">
+            <div class="d-flex gap-3 px-3">
+              <button class="btn-icon theme-toggle-btn" aria-label="Toggle Theme">
+                <i class="bi bi-sun-fill theme-icon-light"></i>
+                <i class="bi bi-moon-fill theme-icon-dark"></i>
+              </button>
+              
+              <button class="btn-icon" aria-label="Open Cart" onclick="window.showToast('Cart features are under construction', 'info')">
+                <i class="bi bi-bag-fill"></i>
+                <span class="badge-count cart-count">0</span>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Theme Toggle -->
+        <button class="btn-icon theme-toggle-btn d-none d-lg-flex" aria-label="Toggle Theme">
+          <i class="bi bi-sun-fill theme-icon-light"></i>
+          <i class="bi bi-moon-fill theme-icon-dark"></i>
+        </button>
+        
+        <!-- Cart Trigger -->
+        <button class="btn-icon d-none d-lg-flex" aria-label="Open Cart" onclick="window.showToast('Cart features are under construction', 'info')">
+          <i class="bi bi-bag-fill"></i>
+          <span class="badge-count cart-count">0</span>
+        </button>
+        
+        <!-- Mobile Menu Toggle -->
+        <button class="btn-icon mobile-nav-toggle bi bi-list d-lg-none" aria-label="Toggle Menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main style="margin-top: 90px;">
+
+    <!-- INNER BANNER -->
+    <section class="py-5" style="background: linear-gradient(180deg, #101118 0%, #06070a 100%); border-bottom: 1px solid var(--border-color);">
+      <div class="container text-center py-3">
+        <span class="section-tagline">PERFORMANCE CATALOGUE</span>
+        <h1 class="display-5 fw-black text-white text-uppercase m-0" style="font-family: var(--font-display);">EQUIPMENT STORE</h1>
+      </div>
+    </section>
+
+    <!-- SHOP SECTION -->
+    <section class="section-padding" style="background-color: var(--bg-primary);">
+      <div class="container">
+        <div class="row g-4">
+          
+          <!-- SIDEBAR FILTERS (Left Col) -->
+          <div class="col-lg-3">
+            <aside class="filter-sidebar">
+              <!-- Search Bar -->
+              <div class="mb-4">
+                <h3 class="filter-title-sub">Search Gear</h3>
+                <div class="position-relative">
+                  <input type="text" id="shop-search" class="form-control-premium p-2" placeholder="Type product keyword..." style="background: var(--bg-tertiary); border: 1px solid var(--border-color); font-size: 0.9rem; padding-right: 35px !important; color: var(--text-primary);">
+                  <i class="bi bi-search position-absolute text-muted" style="top: 50%; right: 12px; transform: translateY(-50%); pointer-events: none;"></i>
+                </div>
+              </div>
+
+              <!-- Filter by Sport -->
+              <div class="mb-4">
+                <h3 class="filter-title-sub">Sports Categories</h3>
+                <div class="form-check mb-2">
+                  <input class="form-check-input filter-checkbox filter-sport" type="checkbox" value="cricket" id="sport-cric">
+                  <label class="form-check-label text-secondary" for="sport-cric">Cricket</label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input filter-checkbox filter-sport" type="checkbox" value="football" id="sport-foot">
+                  <label class="form-check-label text-secondary" for="sport-foot">Football</label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input filter-checkbox filter-sport" type="checkbox" value="badminton" id="sport-badm">
+                  <label class="form-check-label text-secondary" for="sport-badm">Badminton</label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input filter-checkbox filter-sport" type="checkbox" value="gym" id="sport-gym">
+                  <label class="form-check-label text-secondary" for="sport-gym">Gym & Fitness</label>
+                </div>
+              </div>
+
+              <!-- Filter by Brand -->
+              <div class="mb-4">
+                <h3 class="filter-title-sub">Brands Showcase</h3>
+                <div class="form-check mb-2">
+                  <input class="form-check-input filter-checkbox filter-brand" type="checkbox" value="sg" id="brand-sg">
+                  <label class="form-check-label text-secondary" for="brand-sg">SG Sports</label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input filter-checkbox filter-brand" type="checkbox" value="ss" id="brand-ss">
+                  <label class="form-check-label text-secondary" for="brand-ss">SS Cricket</label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input filter-checkbox filter-brand" type="checkbox" value="dsc" id="brand-dsc">
+                  <label class="form-check-label text-secondary" for="brand-dsc">DSC Gear</label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input filter-checkbox filter-brand" type="checkbox" value="puma" id="brand-puma">
+                  <label class="form-check-label text-secondary" for="brand-puma">Puma</label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input filter-checkbox filter-brand" type="checkbox" value="adidas" id="brand-adidas">
+                  <label class="form-check-label text-secondary" for="brand-adidas">Adidas</label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input filter-checkbox filter-brand" type="checkbox" value="yonex" id="brand-yonex">
+                  <label class="form-check-label text-secondary" for="brand-yonex">Yonex</label>
+                </div>
+              </div>
+
+              <!-- Filter by Price -->
+              <div class="mb-4">
+                <h3 class="filter-title-sub">Max Price</h3>
+                <input type="range" class="form-range" min="10" max="500" value="500" id="price-range-slider">
+                <div class="d-flex justify-content-between text-secondary mt-2" style="font-size: 0.85rem;">
+                  <span>Min: $10</span>
+                  <span class="fw-bold" id="price-range-value" style="color: var(--accent-primary);">$500</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- PRODUCTS GRID CONTAINER (Right Col) -->
+          <div class="col-lg-9">
+            <!-- Grid Header Controls -->
+            <div class="d-flex justify-content-between align-items-center mb-4 p-3 rounded" style="background-color: var(--bg-secondary); border: 1px solid var(--border-color);">
+              <div class="d-flex align-items-center gap-3">
+                <span class="text-secondary" style="font-size: 0.9rem;">Sort By:</span>
+                <select id="sort-products" class="form-control-premium p-2 filter-select" aria-label="Sort products" style="height: 38px; width: 160px; background: var(--bg-tertiary); border: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-primary);">
+                  <option value="featured">Featured</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                  <option value="rating">Rating</option>
+                </select>
+              </div>
+
+              <!-- Grid View vs List View switches -->
+              <div class="d-flex gap-2 view-toggle-list-grid">
+                <button class="btn-icon active" id="grid-view-btn" aria-label="Grid View"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+                <button class="btn-icon" id="list-view-btn" aria-label="List View"><i class="bi bi-list-task"></i></button>
+              </div>
+            </div>
+
+            <!-- Products Row -->
+            <div class="row g-4" id="shop-products-grid">
+              
+              <!-- Product Col 1 -->
+              <div class="col-md-4 col-sm-6 shop-product-col" data-sport="cricket" data-brand="ss" data-price="299.99" data-name="SS Gladiator English Willow Cricket Bat" data-rating="4.8">
+                <div class="product-card">
+                  <div class="product-image-container">
+                    <span class="product-badge badge-sale">Sale</span>
+                    <img src="assets/images/cricket.png" alt="SS English Willow bat product card" class="product-img">
+                    <div class="product-actions">
+                      <button class="btn-action" onclick="window.showToast('Added to Wishlist!', 'info')"><i class="bi bi-heart"></i></button>
+                      <button class="btn-action quick-view-trigger" data-id="p1" data-name="SS Gladiator English Willow Cricket Bat" data-price="299.99" data-img="assets/images/cricket.png" data-category="Cricket" data-rating="4.8"><i class="bi bi-eye"></i></button>
+                    </div>
+                  </div>
+                  <div class="product-info">
+                    <span class="product-category">Cricket</span>
+                    <h3 class="product-name"><a href="product-details.html">SS Gladiator English Willow Cricket Bat</a></h3>
+                    <div class="product-rating">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <span>(4.8)</span>
+                    </div>
+                    <div class="product-footer">
+                      <div class="product-price">
+                        <span class="price-current">$299.99</span>
+                        <span class="price-old">$349.99</span>
+                      </div>
+                      <button class="btn-add-cart" onclick="window.miniCart.addItem('p1', 'SS Gladiator Cricket Bat', 299.99, 'assets/images/cricket.png')">
+                        Add <i class="bi bi-cart-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Col 2 -->
+              <div class="col-md-4 col-sm-6 shop-product-col" data-sport="football" data-brand="adidas" data-price="145.00" data-name="Aero Stride Pro Cleats & Ball Set" data-rating="4.6">
+                <div class="product-card">
+                  <div class="product-image-container">
+                    <span class="product-badge badge-new">New</span>
+                    <img src="assets/images/football.png" alt="Cleats ball set football gear card" class="product-img">
+                    <div class="product-actions">
+                      <button class="btn-action" onclick="window.showToast('Added to Wishlist!', 'info')"><i class="bi bi-heart"></i></button>
+                      <button class="btn-action quick-view-trigger" data-id="p2" data-name="Aero Stride Pro Cleats & Ball Set" data-price="145.00" data-img="assets/images/football.png" data-category="Football" data-rating="4.6"><i class="bi bi-eye"></i></button>
+                    </div>
+                  </div>
+                  <div class="product-info">
+                    <span class="product-category">Football</span>
+                    <h3 class="product-name"><a href="product-details.html">Aero Stride Pro Cleats & Ball Set</a></h3>
+                    <div class="product-rating">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-half"></i>
+                      <span>(4.6)</span>
+                    </div>
+                    <div class="product-footer">
+                      <div class="product-price">
+                        <span class="price-current">$145.00</span>
+                      </div>
+                      <button class="btn-add-cart" onclick="window.miniCart.addItem('p2', 'Aero Stride Pro Cleats & Ball Set', 145.00, 'assets/images/football.png')">
+                        Add <i class="bi bi-cart-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Col 3 -->
+              <div class="col-md-4 col-sm-6 shop-product-col" data-sport="badminton" data-brand="yonex" data-price="89.50" data-name="Yonex Voltric Carbon Badminton Racket" data-rating="4.9">
+                <div class="product-card">
+                  <div class="product-image-container">
+                    <img src="assets/images/badminton.png" alt="Yonex badminton racket product card" class="product-img">
+                    <div class="product-actions">
+                      <button class="btn-action" onclick="window.showToast('Added to Wishlist!', 'info')"><i class="bi bi-heart"></i></button>
+                      <button class="btn-action quick-view-trigger" data-id="p3" data-name="Yonex Voltric Carbon Badminton Racket" data-price="89.50" data-img="assets/images/badminton.png" data-category="Badminton" data-rating="4.9"><i class="bi bi-eye"></i></button>
+                    </div>
+                  </div>
+                  <div class="product-info">
+                    <span class="product-category">Badminton</span>
+                    <h3 class="product-name"><a href="product-details.html">Yonex Voltric Carbon Badminton Racket</a></h3>
+                    <div class="product-rating">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <span>(4.9)</span>
+                    </div>
+                    <div class="product-footer">
+                      <div class="product-price">
+                        <span class="price-current">$89.50</span>
+                      </div>
+                      <button class="btn-add-cart" onclick="window.miniCart.addItem('p3', 'Yonex Voltric Badminton Racket', 89.50, 'assets/images/badminton.png')">
+                        Add <i class="bi bi-cart-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Col 4 -->
+              <div class="col-md-4 col-sm-6 shop-product-col" data-sport="gym" data-brand="puma" data-price="65.00" data-name="Pro Iron Matte Black Dumbbell Set (20kg)" data-rating="4.5">
+                <div class="product-card">
+                  <div class="product-image-container">
+                    <span class="product-badge badge-sale">Sale</span>
+                    <img src="assets/images/gym.png" alt="Black matte dumbbell fitness category gears" class="product-img">
+                    <div class="product-actions">
+                      <button class="btn-action" onclick="window.showToast('Added to Wishlist!', 'info')"><i class="bi bi-heart"></i></button>
+                      <button class="btn-action quick-view-trigger" data-id="p4" data-name="Pro Iron Matte Black Dumbbell Set (20kg)" data-price="65.00" data-img="assets/images/gym.png" data-category="Gym & Fitness" data-rating="4.5"><i class="bi bi-eye"></i></button>
+                    </div>
+                  </div>
+                  <div class="product-info">
+                    <span class="product-category">Gym & Fitness</span>
+                    <h3 class="product-name"><a href="product-details.html">Pro Iron Matte Black Dumbbell Set (20kg)</a></h3>
+                    <div class="product-rating">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-half"></i>
+                      <span>(4.5)</span>
+                    </div>
+                    <div class="product-footer">
+                      <div class="product-price">
+                        <span class="price-current">$65.00</span>
+                        <span class="price-old">$79.99</span>
+                      </div>
+                      <button class="btn-add-cart" onclick="window.miniCart.addItem('p4', 'Pro Iron Dumbbell Set', 65.00, 'assets/images/gym.png')">
+                        Add <i class="bi bi-cart-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Col 5 (Additional Premium Items) -->
+              <div class="col-md-4 col-sm-6 shop-product-col" data-sport="cricket" data-brand="sg" data-price="120.00" data-name="SG Club Cricket leather balls pack" data-rating="4.7">
+                <div class="product-card">
+                  <div class="product-image-container">
+                    <img src="assets/images/cricket.png" alt="Cricket leather balls pack gears" class="product-img" style="filter: hue-rotate(90deg);">
+                    <div class="product-actions">
+                      <button class="btn-action" onclick="window.showToast('Added to Wishlist!', 'info')"><i class="bi bi-heart"></i></button>
+                      <button class="btn-action quick-view-trigger" data-id="p5" data-name="SG Club Cricket Leather Balls Pack" data-price="120.00" data-img="assets/images/cricket.png" data-category="Cricket" data-rating="4.7"><i class="bi bi-eye"></i></button>
+                    </div>
+                  </div>
+                  <div class="product-info">
+                    <span class="product-category">Cricket</span>
+                    <h3 class="product-name"><a href="product-details.html">SG Club Cricket Leather Balls Pack</a></h3>
+                    <div class="product-rating">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-half"></i>
+                      <span>(4.7)</span>
+                    </div>
+                    <div class="product-footer">
+                      <div class="product-price">
+                        <span class="price-current">$120.00</span>
+                      </div>
+                      <button class="btn-add-cart" onclick="window.miniCart.addItem('p5', 'SG Leather Balls Pack', 120.00, 'assets/images/cricket.png')">
+                        Add <i class="bi bi-cart-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Col 6 -->
+              <div class="col-md-4 col-sm-6 shop-product-col" data-sport="football" data-brand="puma" data-price="180.00" data-name="Puma EvoSpeed Football Boots" data-rating="4.8">
+                <div class="product-card">
+                  <div class="product-image-container">
+                    <img src="assets/images/football.png" alt="Puma boots football footwear sports" class="product-img" style="filter: hue-rotate(240deg);">
+                    <div class="product-actions">
+                      <button class="btn-action" onclick="window.showToast('Added to Wishlist!', 'info')"><i class="bi bi-heart"></i></button>
+                      <button class="btn-action quick-view-trigger" data-id="p6" data-name="Puma EvoSpeed Football Boots" data-price="180.00" data-img="assets/images/football.png" data-category="Football" data-rating="4.8"><i class="bi bi-eye"></i></button>
+                    </div>
+                  </div>
+                  <div class="product-info">
+                    <span class="product-category">Football</span>
+                    <h3 class="product-name"><a href="product-details.html">Puma EvoSpeed Football Boots</a></h3>
+                    <div class="product-rating">
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <i class="bi bi-star-fill"></i>
+                      <span>(4.8)</span>
+                    </div>
+                    <div class="product-footer">
+                      <div class="product-price">
+                        <span class="price-current">$180.00</span>
+                      </div>
+                      <button class="btn-add-cart" onclick="window.miniCart.addItem('p6', 'Puma EvoSpeed Boots', 180.00, 'assets/images/football.png')">
+                        Add <i class="bi bi-cart-plus"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-main">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a href="index.html" class="brand-logo">
+            SPORTS<span>ARENA</span>
+          </a>
+          <p class="footer-brand-desc">
+            We engineer elite sports gear and team sublimation wear. Empowering world-class athletes to break boundaries.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-icon" aria-label="Youtube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h3 class="footer-title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Categories</a></li>
+            <li><a href="team-kits.html">Sublimation Designer</a></li>
+            <li><a href="brands.html">Sponsored Brands</a></li>
+            <li><a href="about.html">About Team</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h3 class="footer-title">Inner Pages</h3>
+          <ul class="footer-links">
+            <li><a href="product-details.html">Product Specs</a></li>
+            <li><a href="contact.html">Store Finder</a></li>
+            <li><a href="coming-soon.html">Coming Soon</a></li>
+            <li><a href="404.html">404 Screen</a></li>
+            <li><a href="home-2.html">Home Alternate</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <h3 class="footer-title">Newsletter</h3>
+          <p class="footer-newsletter-text">Join the elite list. Subscribe to receive updates about custom gear drops and new arrivals.</p>
+          <form onsubmit="event.preventDefault(); window.showToast('Subscribed!', 'success'); this.reset();" class="d-flex gap-2">
+            <div class="form-group-premium m-0 flex-grow-1">
+              <input type="email" class="form-control-premium p-3" placeholder=" " required style="height: 48px;">
+              <label class="form-label-premium" style="top: 24px;">Your Email Address</label>
+            </div>
+            <button type="submit" class="btn-premium btn-volt" style="height: 48px; width: 50px; justify-content: center; padding: 0;">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="m-0">© 2026 Sports Arena. All Rights Reserved.</p>
+        
+        <div class="footer-bottom-links">
+          <div class="lang-switcher">
+            <select aria-label="Language Selector" onchange="document.documentElement.setAttribute('dir', this.value === 'ar' ? 'rtl' : 'ltr')">
+              <option value="en">English (LTR)</option>
+              <option value="ar">العربية (RTL)</option>
+            </select>
+          </div>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Product Modal -->
+  <div class="modal-premium">
+    <div class="modal-overlay"></div>
+    <div class="modal-wrapper">
+      <button class="modal-close" aria-label="Close Modal"><i class="bi bi-x"></i></button>
+      <div class="p-4 p-md-5">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-6 text-center">
+            <img src="" alt="Modal product detailed preview image" class="modal-product-img img-fluid rounded" style="max-height: 320px; object-fit: contain;">
+          </div>
+          <div class="col-md-6">
+            <span class="modal-product-category text-muted text-uppercase fw-bold" style="font-size: 0.8rem; letter-spacing: 0.1em;">Category</span>
+            <h2 class="modal-product-name my-2" style="font-size: 1.8rem; text-transform: uppercase;">Product Name</h2>
+            <div class="product-rating mb-3"></div>
+            <p class="text-secondary mb-4">This premium performance sports gear is built with state-of-the-art durability, providing maximum energy response and comfort for elite athletes during critical matches.</p>
+            <div class="mb-4">
+              <span class="price-current h3">$0.00</span>
+            </div>
+            
+            <div class="d-flex align-items-center gap-3">
+              <div class="d-flex border-color rounded" style="background: var(--bg-tertiary);">
+                <button class="btn btn-dark py-2 px-3 border-0 quantity-minus" style="border-radius: 4px 0 0 4px; background: none; color: var(--text-primary);"><i class="bi bi-dash"></i></button>
+                <input type="number" class="form-control text-center bg-transparent border-0 text-white quantity-input" value="1" min="1" style="width: 50px; font-weight: bold;" readonly>
+                <button class="btn btn-dark py-2 px-3 border-0 quantity-plus" style="border-radius: 0 4px 4px 0; background: none; color: var(--text-primary);"><i class="bi bi-plus"></i></button>
+              </div>
+              <button class="btn-premium btn-volt modal-add-to-cart flex-grow-1 justify-content-center">
+                Add to Cart <i class="bi bi-bag-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+  
+  <script>
+    // Handle incoming URL parameters (e.g. ?sport=cricket)
+    window.addEventListener('load', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const sportParam = urlParams.get('sport');
+      if (sportParam) {
+        const checkbox = document.getElementById(`sport-${sportParam.substring(0, 4)}`);
+        if (checkbox) {
+          checkbox.checked = true;
+          // Trigger change event to filter products
+          const event = new Event('change');
+          checkbox.dispatchEvent(event);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

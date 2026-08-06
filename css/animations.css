@@ -1,0 +1,200 @@
+/* --- Custom Animations & Motion System --- */
+
+/* --- Keyframe Definitions --- */
+
+/* Reveal text from bottom */
+@keyframes textReveal {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* General Fade Up */
+@keyframes fadeUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Floating Animations for Sports Gear */
+@keyframes floatBat {
+  0% { transform: translateY(0) rotate(5deg); }
+  50% { transform: translateY(-15px) rotate(8deg); }
+  100% { transform: translateY(0) rotate(5deg); }
+}
+
+@keyframes floatBall {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(0.97) rotate(15deg); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes floatRacket {
+  0% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-18px) rotate(-5deg); }
+  100% { transform: translateY(0) rotate(-10deg); }
+}
+
+@keyframes floatDumbbell {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(-3deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Background Soft Glow pulse */
+@keyframes glowPulse {
+  0% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.28; transform: scale(1.1); }
+  100% { opacity: 0.15; transform: scale(1); }
+}
+
+/* Spin custom */
+@keyframes loaderSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --- Interactive Reveal Classes (Activated by JS IntersectionObserver) --- */
+.reveal {
+  opacity: 0;
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+  will-change: transform, opacity;
+}
+
+.reveal-fade-up {
+  transform: translateY(50px);
+}
+.reveal-fade-up.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-fade-left {
+  transform: translateX(-50px);
+}
+.reveal-fade-left.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-fade-right {
+  transform: translateX(50px);
+}
+.reveal-fade-right.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale-in {
+  transform: scale(0.92);
+}
+.reveal-scale-in.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Typography Line Reveal */
+.typography-reveal-wrapper {
+  overflow: hidden;
+  display: block;
+}
+.typography-reveal {
+  display: block;
+  transform: translateY(105%);
+  opacity: 0;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.typography-reveal.active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Floating Sports Props */
+.floating-prop-bat {
+  animation: floatBat 6s ease-in-out infinite;
+}
+.floating-prop-ball {
+  animation: floatBall 7s ease-in-out infinite;
+}
+.floating-prop-racket {
+  animation: floatRacket 8s ease-in-out infinite;
+}
+.floating-prop-dumbbell {
+  animation: floatDumbbell 5s ease-in-out infinite;
+}
+
+/* Soft Ambient Lighting */
+.bg-lighting-glow {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: 0;
+  pointer-events: none;
+  animation: glowPulse 10s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.glow-volt {
+  background-color: rgba(226, 248, 87, 0.12);
+  top: 10%;
+  left: 5%;
+}
+.glow-orange {
+  background-color: rgba(255, 72, 0, 0.1);
+  bottom: 15%;
+  right: 5%;
+}
+
+/* --- Staggered Children Delay Classes --- */
+.stagger-container > .reveal {
+  transition-delay: 0s;
+}
+.stagger-container.active > .reveal:nth-child(1) { transition-delay: 0.1s; }
+.stagger-container.active > .reveal:nth-child(2) { transition-delay: 0.2s; }
+.stagger-container.active > .reveal:nth-child(3) { transition-delay: 0.3s; }
+.stagger-container.active > .reveal:nth-child(4) { transition-delay: 0.4s; }
+.stagger-container.active > .reveal:nth-child(5) { transition-delay: 0.5s; }
+.stagger-container.active > .reveal:nth-child(6) { transition-delay: 0.6s; }
+
+/* Custom Stagger utility using inline styles or generic loops */
+.delay-100 { transition-delay: 100ms !important; }
+.delay-200 { transition-delay: 200ms !important; }
+.delay-300 { transition-delay: 300ms !important; }
+.delay-400 { transition-delay: 400ms !important; }
+.delay-500 { transition-delay: 500ms !important; }
+
+/* --- Accessibility Rules (WCAG compliance) --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: scroll !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+  .reveal, .typography-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .floating-prop-bat,
+  .floating-prop-ball,
+  .floating-prop-racket,
+  .floating-prop-dumbbell,
+  .bg-lighting-glow {
+    animation: none !important;
+  }
+}

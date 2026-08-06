@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Sports Arena - Find our retail stores address, contact details, and open hours status. Drop a query message.">
+  <title>Contact Store Finder | Sports Arena</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/rtl.css">
+</head>
+<body>
+
+  <!-- Preloader -->
+
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header-main">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        SPORTS<span>ARENA</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item dropdown">
+            <a href="index.html" class="nav-link">Home <i class="bi bi-chevron-down ms-1" style="font-size: 0.8em;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="index.html">Home 1</a></li>
+              <li><a class="dropdown-item" href="home-2.html">Home 2</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li><a href="team-kits.html" class="nav-link">Team Kits</a></li>
+          <li><a href="brands.html" class="nav-link">Brands</a></li>
+          <li><a href="contact.html" class="nav-link active">Contact</a></li>
+          <!-- Mobile Action Icons (Inside Menu) -->
+          <li class="nav-item d-lg-none mt-4 pt-3 border-top border-color">
+            <div class="d-flex gap-3 px-3">
+              <button class="btn-icon theme-toggle-btn" aria-label="Toggle Theme">
+                <i class="bi bi-sun-fill theme-icon-light"></i>
+                <i class="bi bi-moon-fill theme-icon-dark"></i>
+              </button>
+              
+              <button class="btn-icon" aria-label="Open Cart" onclick="window.showToast('Cart features are under construction', 'info')">
+                <i class="bi bi-bag-fill"></i>
+                <span class="badge-count cart-count">0</span>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Theme Toggle -->
+        <button class="btn-icon theme-toggle-btn d-none d-lg-flex" aria-label="Toggle Theme">
+          <i class="bi bi-sun-fill theme-icon-light"></i>
+          <i class="bi bi-moon-fill theme-icon-dark"></i>
+        </button>
+        
+        <!-- Cart Trigger -->
+        <button class="btn-icon d-none d-lg-flex" aria-label="Open Cart" onclick="window.showToast('Cart features are under construction', 'info')">
+          <i class="bi bi-bag-fill"></i>
+          <span class="badge-count cart-count">0</span>
+        </button>
+        
+        <!-- Mobile Menu Toggle -->
+        <button class="btn-icon mobile-nav-toggle bi bi-list d-lg-none" aria-label="Toggle Menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main style="margin-top: 90px;">
+
+    <!-- INNER BANNER -->
+    <section class="py-5" style="background: linear-gradient(180deg, #101118 0%, #06070a 100%); border-bottom: 1px solid var(--border-color);">
+      <div class="container text-center py-3">
+        <span class="section-tagline">STORE FINDER</span>
+        <h1 class="display-5 fw-black text-white text-uppercase m-0" style="font-family: var(--font-display);">CONTACT OUTLETS</h1>
+      </div>
+    </section>
+
+    <!-- CONTACT CONTAINER -->
+    <section class="section-padding" style="background-color: var(--bg-primary);">
+      <div class="container">
+        
+        <div class="row g-5">
+          <!-- LEFT DETAILS & OPERATING HOURS -->
+          <div class="col-lg-5 reveal reveal-fade-left">
+            <div class="glass-panel p-4 mb-4">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <h3 class="h4 text-uppercase m-0" style="font-family: var(--font-display);">London HQ Store</h3>
+                <!-- Real-time hours checker pill -->
+                <span id="store-hours-pill" class="badge p-2 bg-success text-uppercase" style="font-size: 0.75rem; letter-spacing: 0.05em;">Open Now</span>
+              </div>
+              <p class="text-secondary mb-4">Our flagship showroom houses custom batting tunnels, sneaker fit-testers, and localized jersey design terminals.</p>
+              
+              <ul class="list-unstyled text-secondary d-flex flex-column gap-3 mb-0" style="font-size: 0.95rem;">
+                <li class="d-flex align-items-start gap-3">
+                  <i class="bi bi-geo-alt-fill text-transparent bg-clip-text contact-list-icon" style="background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.15rem;"></i>
+                  <span>88 Athlete Boulevard, Sports Hub District, London, UK</span>
+                </li>
+                <li class="d-flex align-items-center gap-3">
+                  <i class="bi bi-telephone-fill text-transparent bg-clip-text contact-list-icon" style="background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.15rem;"></i>
+                  <span>+44 20 7946 0958</span>
+                </li>
+                <li class="d-flex align-items-center gap-3">
+                  <i class="bi bi-envelope-fill text-transparent bg-clip-text contact-list-icon" style="background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.15rem;"></i>
+                  <span>support@sportsarena.com</span>
+                </li>
+                <li class="d-flex align-items-start gap-3">
+                  <i class="bi bi-clock-fill text-transparent bg-clip-text contact-list-icon" style="background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.15rem;"></i>
+                  <div>
+                    <span class="fw-bold d-block" style="color: var(--text-primary);">Daily Showroom Hours:</span>
+                    <span>Mon - Sat: 10:00 AM - 08:00 PM <br>Sunday: 11:00 AM - 05:00 PM</span>
+                  </div>
+                </li>
+              </ul>
+              
+              <div class="mt-4 pt-3 border-top border-color text-center">
+                <span class="fw-bold d-block mb-3" style="color: var(--text-primary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em;">Connect With Us</span>
+                <div class="social-links mt-0 justify-content-center">
+                  <a href="#" class="social-icon" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                  <a href="#" class="social-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                  <a href="#" class="social-icon" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                  <a href="#" class="social-icon" aria-label="Youtube"><i class="bi bi-youtube"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ brief accordion -->
+            <div class="glass-panel p-4">
+              <h4 class="h5 text-uppercase mb-3" style="font-family: var(--font-display);">Store Finder FAQs</h4>
+              <div class="accordion accordion-flush" id="contactFaq" style="--bs-accordion-bg: transparent; --bs-accordion-color: var(--text-secondary); --bs-accordion-active-color: var(--text-primary); --bs-accordion-active-bg: transparent; --bs-accordion-btn-focus-box-shadow: none;">
+                <div class="accordion-item border-color" style="background: transparent;">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed px-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1" aria-expanded="false" aria-controls="faq-1" style="font-family: var(--font-body); font-weight: 700; font-size: 0.9rem;">
+                      Do you offer bat knocking services in stores?
+                    </button>
+                  </h2>
+                  <div id="faq-1" class="accordion-collapse collapse" data-bs-parent="#contactFaq">
+                    <div class="accordion-body px-0 text-secondary" style="font-size: 0.85rem;">
+                      Yes, all our major physical showrooms feature professional automated bat knocking machines and pre-knocking setups by experienced willow technicians.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item border-color" style="background: transparent;">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed px-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2" aria-expanded="false" aria-controls="faq-2" style="font-family: var(--font-body); font-weight: 700; font-size: 0.9rem;">
+                      How do I organize team sample kits?
+                    </button>
+                  </h2>
+                  <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#contactFaq">
+                    <div class="accordion-body px-0 text-secondary" style="font-size: 0.85rem;">
+                      Fill out our sublimation Customizer sizing sheet or drop an enquiry here. We ship blank samples with size indices for high-volume orders.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT CONTACT FORM -->
+          <div class="col-lg-7 reveal reveal-fade-right">
+            <div class="glass-panel">
+              <h3 class="mb-4" style="font-size: 1.5rem; text-transform: uppercase;">Write to Us</h3>
+              <form id="contact-mail-form" onsubmit="event.preventDefault(); window.showToast('Message Submitted! We will get back to you shortly.', 'success'); this.reset();">
+                <div class="form-group-premium">
+                  <input type="text" class="form-control-premium" id="con-name" placeholder=" " required>
+                  <label for="con-name" class="form-label-premium">Athlete / Contact Name</label>
+                </div>
+
+                <div class="form-group-premium">
+                  <input type="email" class="form-control-premium" id="con-email" placeholder=" " required>
+                  <label for="con-email" class="form-label-premium">Email Address</label>
+                </div>
+
+                <div class="form-group-premium">
+                  <input type="text" class="form-control-premium" id="con-sub" placeholder=" " required>
+                  <label for="con-sub" class="form-label-premium">Subject / Enquiry Category</label>
+                </div>
+
+                <div class="form-group-premium">
+                  <textarea class="form-control-premium" id="con-msg" rows="5" placeholder=" " required></textarea>
+                  <label for="con-msg" class="form-label-premium">Detailed Message</label>
+                </div>
+
+                <button type="submit" class="btn-premium btn-volt w-100 justify-content-center">
+                  Submit Message <i class="bi bi-envelope-check-fill"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- GOOGLE MAP PLACEHOLDER -->
+        <div class="row mt-5">
+          <div class="col-12 reveal reveal-fade-up">
+            <div class="glass-panel p-2 position-relative" style="height: 380px;">
+              <!-- Simulated map layout -->
+              <div class="w-100 h-100 rounded d-flex flex-column align-items-center justify-content-center text-center" style="background: radial-gradient(circle, #1a1d29 0%, #0c0d15 100%);">
+                <i class="bi bi-map-fill text-transparent bg-clip-text" style="font-size: 4rem; background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                <h4 class="text-white text-uppercase mt-3 mb-1" style="font-family: var(--font-display);">Showroom Map Locator</h4>
+                <p class="text-secondary mx-auto mb-4" style="max-width: 450px;">Simulated map layout placeholder. Dynamic Google Maps JavaScript APIs can be bound to this canvas frame.</p>
+                <a href="https://maps.google.com" target="_blank" class="btn-premium btn-volt btn-sm">Get GPS Coordinates</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-main">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a href="index.html" class="brand-logo">
+            SPORTS<span>ARENA</span>
+          </a>
+          <p class="footer-brand-desc">
+            We engineer elite sports gear and team sublimation wear. Empowering world-class athletes to break boundaries.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-icon" aria-label="Youtube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h3 class="footer-title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Categories</a></li>
+            <li><a href="team-kits.html">Sublimation Designer</a></li>
+            <li><a href="brands.html">Sponsored Brands</a></li>
+            <li><a href="about.html">About Team</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h3 class="footer-title">Inner Pages</h3>
+          <ul class="footer-links">
+            <li><a href="product-details.html">Product Specs</a></li>
+            <li><a href="contact.html">Store Finder</a></li>
+            <li><a href="coming-soon.html">Coming Soon</a></li>
+            <li><a href="404.html">404 Screen</a></li>
+            <li><a href="home-2.html">Home Alternate</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <h3 class="footer-title">Newsletter</h3>
+          <p class="footer-newsletter-text">Join the elite list. Subscribe to receive updates about custom gear drops and new arrivals.</p>
+          <form onsubmit="event.preventDefault(); window.showToast('Subscribed!', 'success'); this.reset();" class="d-flex gap-2">
+            <div class="form-group-premium m-0 flex-grow-1">
+              <input type="email" class="form-control-premium p-3" placeholder=" " required style="height: 48px;">
+              <label class="form-label-premium" style="top: 24px;">Your Email Address</label>
+            </div>
+            <button type="submit" class="btn-premium btn-volt" style="height: 48px; width: 50px; justify-content: center; padding: 0;">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="m-0">© 2026 Sports Arena. All Rights Reserved.</p>
+        
+        <div class="footer-bottom-links">
+          <div class="lang-switcher">
+            <select aria-label="Language Selector" onchange="document.documentElement.setAttribute('dir', this.value === 'ar' ? 'rtl' : 'ltr')">
+              <option value="en">English (LTR)</option>
+              <option value="ar">العربية (RTL)</option>
+            </select>
+          </div>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  
+  <!-- Store hours checker script -->
+  <script>
+    window.addEventListener('load', () => {
+      const hoursPill = document.getElementById('store-hours-pill');
+      if (!hoursPill) return;
+
+      const now = new Date();
+      const currentHour = now.getHours();
+      const currentDay = now.getDay(); // 0 is Sunday, 6 is Saturday
+
+      let isOpen = false;
+
+      if (currentDay === 0) {
+        // Sunday: 11:00 AM - 5:00 PM
+        if (currentHour >= 11 && currentHour < 17) {
+          isOpen = true;
+        }
+      } else {
+        // Mon-Sat: 10:00 AM - 8:00 PM
+        if (currentHour >= 10 && currentHour < 20) {
+          isOpen = true;
+        }
+      }
+
+      if (isOpen) {
+        hoursPill.textContent = "Open Now";
+        hoursPill.className = "badge p-2 bg-success text-uppercase";
+      } else {
+        hoursPill.textContent = "Closed";
+        hoursPill.className = "badge p-2 bg-danger text-uppercase";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sports Arena - Discover our heritage of engineering professional sports equipment and custom team sublimation outfits.">
+  <title>About Our Heritage | Sports Arena</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/rtl.css">
+</head>
+<body>
+
+  <!-- Preloader -->
+
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header-main">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        SPORTS<span>ARENA</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item dropdown">
+            <a href="index.html" class="nav-link">Home <i class="bi bi-chevron-down ms-1" style="font-size: 0.8em;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="index.html">Home 1</a></li>
+              <li><a class="dropdown-item" href="home-2.html">Home 2</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html" class="nav-link active">About</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li><a href="team-kits.html" class="nav-link">Team Kits</a></li>
+          <li><a href="brands.html" class="nav-link">Brands</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <!-- Mobile Action Icons (Inside Menu) -->
+          <li class="nav-item d-lg-none mt-4 pt-3 border-top border-color">
+            <div class="d-flex gap-3 px-3">
+              <button class="btn-icon theme-toggle-btn" aria-label="Toggle Theme">
+                <i class="bi bi-sun-fill theme-icon-light"></i>
+                <i class="bi bi-moon-fill theme-icon-dark"></i>
+              </button>
+              
+              <button class="btn-icon" aria-label="Open Cart" onclick="window.showToast('Cart features are under construction', 'info')">
+                <i class="bi bi-bag-fill"></i>
+                <span class="badge-count cart-count">0</span>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Theme Toggle -->
+        <button class="btn-icon theme-toggle-btn d-none d-lg-flex" aria-label="Toggle Theme">
+          <i class="bi bi-sun-fill theme-icon-light"></i>
+          <i class="bi bi-moon-fill theme-icon-dark"></i>
+        </button>
+        
+        <!-- Cart Trigger -->
+        <button class="btn-icon d-none d-lg-flex" aria-label="Open Cart" onclick="window.showToast('Cart features are under construction', 'info')">
+          <i class="bi bi-bag-fill"></i>
+          <span class="badge-count cart-count">0</span>
+        </button>
+        
+        <!-- Mobile Menu Toggle -->
+        <button class="btn-icon mobile-nav-toggle bi bi-list d-lg-none" aria-label="Toggle Menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main style="margin-top: 90px;">
+
+    <!-- INNER BANNER -->
+    <section class="py-5" style="background: linear-gradient(180deg, #101118 0%, #06070a 100%); border-bottom: 1px solid var(--border-color);">
+      <div class="container text-center py-4">
+        <span class="section-tagline">OUR HERITAGE</span>
+        <h1 class="display-4 fw-black text-white text-uppercase m-0" style="font-family: var(--font-display);">Crafting Elite Performance</h1>
+        <nav aria-label="breadcrumb" class="d-flex justify-content-center mt-3">
+          <ol class="breadcrumb m-0" style="background: none; font-size: 0.9rem;">
+            <li class="breadcrumb-item"><a href="index.html" style="color: var(--text-secondary);">Home</a></li>
+            <li class="breadcrumb-item active text-white" aria-current="page">About Us</li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- SECTION: HISTORY -->
+    <section class="section-padding" style="background-color: var(--bg-primary);">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 reveal reveal-fade-left">
+            <span class="section-tagline">ESTABLISHED 2012</span>
+            <h2 class="section-title">ENGINEERING THE FUTURE OF SPORTS</h2>
+            <p class="text-secondary mb-4">
+              At Sports Arena, we believe that gear should never limit human capability. Over the last decade, we have partnered with raw wood suppliers, polymer scientists, and elite coaches to construct sports equipment that provides superior ergonomics, velocity outputs, and durability.
+            </p>
+            <p class="text-secondary mb-4">
+              From our handcrafted selection of Grade-1 English Willow cricket bats to our high-rebound latex soccer bladders, each product undergoes strict testing conditions simulating peak competitive environments.
+            </p>
+            <div class="row g-4 pt-3">
+              <div class="col-6">
+                <span class="h2 d-block fw-black m-0" style="font-family: var(--font-display); color: var(--text-primary);">14+</span>
+                <span class="text-secondary" style="font-size: 0.85rem;">Sports Disciplines</span>
+              </div>
+              <div class="col-6">
+                <span class="h2 d-block fw-black m-0" style="font-family: var(--font-display); color: var(--text-primary);">120k+</span>
+                <span class="text-secondary" style="font-size: 0.85rem;">Athletes Equipped</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-6 text-center reveal reveal-fade-right">
+            <img src="assets/images/about-hero.png" alt="Athlete running representing sports heritage" class="img-fluid rounded shadow-lg" style="max-height: 480px;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: MILESTONES (STATS COUNTERS) -->
+    <section class="section-padding" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="row g-4 text-center">
+          <!-- Stat 1 -->
+          <div class="col-md-3 col-6 reveal reveal-fade-up">
+            <div class="glass-panel p-4">
+              <span class="h1 fw-black text-transparent bg-clip-text d-block mb-2" style="background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-family: var(--font-display);">98%</span>
+              <span class="text-uppercase text-secondary fw-bold" style="font-size: 0.75rem; letter-spacing: 0.05em;">Athlete Satisfaction</span>
+            </div>
+          </div>
+          <!-- Stat 2 -->
+          <div class="col-md-3 col-6 reveal reveal-fade-up delay-100">
+            <div class="glass-panel p-4">
+              <span class="h1 fw-black text-transparent bg-clip-text d-block mb-2" style="background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-family: var(--font-display);">450+</span>
+              <span class="text-uppercase text-secondary fw-bold" style="font-size: 0.75rem; letter-spacing: 0.05em;">Clubs Partnered</span>
+            </div>
+          </div>
+          <!-- Stat 3 -->
+          <div class="col-md-3 col-6 reveal reveal-fade-up delay-200">
+            <div class="glass-panel p-4">
+              <span class="h1 fw-black text-transparent bg-clip-text d-block mb-2" style="background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-family: var(--font-display);">50k+</span>
+              <span class="text-uppercase text-secondary fw-bold" style="font-size: 0.75rem; letter-spacing: 0.05em;">Custom Kit Orders</span>
+            </div>
+          </div>
+          <!-- Stat 4 -->
+          <div class="col-md-3 col-6 reveal reveal-fade-up delay-300">
+            <div class="glass-panel p-4">
+              <span class="h1 fw-black text-transparent bg-clip-text d-block mb-2" style="background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-family: var(--font-display);">12</span>
+              <span class="text-uppercase text-secondary fw-bold" style="font-size: 0.75rem; letter-spacing: 0.05em;">International Retailers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: SPONSORED AMBASSADORS -->
+    <section class="section-padding" style="background-color: var(--bg-primary);">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-tagline">BRAND FACES</span>
+          <h2 class="section-title">MEET OUR AMBASSADORS</h2>
+          <p class="text-secondary mx-auto" style="max-width: 600px;">World-class competitors who test and refine Sports Arena gear on international pitches.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Athlete 1 -->
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up">
+            <div class="glass-panel text-center p-4">
+              <div class="mx-auto rounded-circle overflow-hidden mb-4" style="width: 140px; height: 140px; border: 2px solid var(--accent-primary);">
+                <img src="assets/images/ambassador-soccer.png" alt="Ambassador 1" class="w-100 h-100 object-fit-cover">
+              </div>
+              <h3 style="font-size: 1.25rem; text-transform: uppercase;">Marcus Fletcher</h3>
+              <span class="text-secondary d-block mb-3" style="font-size: 0.85rem;">National League Striker</span>
+              <p class="text-secondary" style="font-size: 0.9rem;">"The Aero Stride cleats fit like a second skin, providing amazing grip and response during tight field transitions."</p>
+            </div>
+          </div>
+
+          <!-- Athlete 2 -->
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up delay-100">
+            <div class="glass-panel text-center p-4">
+              <div class="mx-auto rounded-circle overflow-hidden mb-4" style="width: 140px; height: 140px; border: 2px solid var(--accent-primary);">
+                <img src="assets/images/ambassador-cricket.png" alt="Ambassador 2" class="w-100 h-100 object-fit-cover">
+              </div>
+              <h3 style="font-size: 1.25rem; text-transform: uppercase;">Rahul Sharma</h3>
+              <span class="text-secondary d-block mb-3" style="font-size: 0.85rem;">International Batsman</span>
+              <p class="text-secondary" style="font-size: 0.9rem;">"The sweet-spot density on the SS Gladiator English Willow bat yields incredible ball speeds off the blade. Masterful craft."</p>
+            </div>
+          </div>
+
+          <!-- Athlete 3 -->
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up delay-200">
+            <div class="glass-panel text-center p-4">
+              <div class="mx-auto rounded-circle overflow-hidden mb-4" style="width: 140px; height: 140px; border: 2px solid var(--accent-primary);">
+                <img src="assets/images/ambassador-badminton.png" alt="Ambassador 3" class="w-100 h-100 object-fit-cover">
+              </div>
+              <h3 style="font-size: 1.25rem; text-transform: uppercase;">Li Na</h3>
+              <span class="text-secondary d-block mb-3" style="font-size: 0.85rem;">Super Series Badminton Pro</span>
+              <p class="text-secondary" style="font-size: 0.9rem;">"Carbon rigidity and head weight balance on the Yonex rackets offer absolute authority on overhead smash attacks."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-main">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a href="index.html" class="brand-logo">
+            SPORTS<span>ARENA</span>
+          </a>
+          <p class="footer-brand-desc">
+            We engineer elite sports gear and team sublimation wear. Empowering world-class athletes to break boundaries.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-icon" aria-label="Youtube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h3 class="footer-title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Categories</a></li>
+            <li><a href="team-kits.html">Sublimation Designer</a></li>
+            <li><a href="brands.html">Sponsored Brands</a></li>
+            <li><a href="about.html">About Team</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h3 class="footer-title">Inner Pages</h3>
+          <ul class="footer-links">
+            <li><a href="product-details.html">Product Specs</a></li>
+            <li><a href="contact.html">Store Finder</a></li>
+            <li><a href="coming-soon.html">Coming Soon</a></li>
+            <li><a href="404.html">404 Screen</a></li>
+            <li><a href="home-2.html">Home Alternate</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <h3 class="footer-title">Newsletter</h3>
+          <p class="footer-newsletter-text">Join the elite list. Subscribe to receive updates about custom gear drops and new arrivals.</p>
+          <form onsubmit="event.preventDefault(); window.showToast('Subscribed!', 'success'); this.reset();" class="d-flex gap-2">
+            <div class="form-group-premium m-0 flex-grow-1">
+              <input type="email" class="form-control-premium p-3" placeholder=" " required style="height: 48px;">
+              <label class="form-label-premium" style="top: 24px;">Your Email Address</label>
+            </div>
+            <button type="submit" class="btn-premium btn-volt" style="height: 48px; width: 50px; justify-content: center; padding: 0;">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="m-0">© 2026 Sports Arena. All Rights Reserved.</p>
+        
+        <div class="footer-bottom-links">
+          <div class="lang-switcher">
+            <select aria-label="Language Selector" onchange="document.documentElement.setAttribute('dir', this.value === 'ar' ? 'rtl' : 'ltr')">
+              <option value="en">English (LTR)</option>
+              <option value="ar">العربية (RTL)</option>
+            </select>
+          </div>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sublimation Customizer Studio. Customize your club's jersey, select patterns, colors, insert squad list and numbers live.">
+  <title>Sublimation Customizer Studio | Sports Arena</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/rtl.css">
+  
+  <style>
+    /* Styling overrides for the team kits customize dashboard */
+    .customizer-sidebar {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .customizer-workspace {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: sticky;
+      top: 110px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress-container">
+    <div class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header-main">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        SPORTS<span>ARENA</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu">
+          <li class="nav-item dropdown">
+            <a href="index.html" class="nav-link">Home <i class="bi bi-chevron-down ms-1" style="font-size: 0.8em;"></i></a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="index.html">Home 1</a></li>
+              <li><a class="dropdown-item" href="home-2.html">Home 2</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="shop.html" class="nav-link">Shop</a></li>
+          <li><a href="team-kits.html" class="nav-link active">Team Kits</a></li>
+          <li><a href="brands.html" class="nav-link">Brands</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <!-- Mobile Action Icons (Inside Menu) -->
+          <li class="nav-item d-lg-none mt-4 pt-3 border-top border-color">
+            <div class="d-flex gap-3 px-3">
+              <button class="btn-icon theme-toggle-btn" aria-label="Toggle Theme">
+                <i class="bi bi-sun-fill theme-icon-light"></i>
+                <i class="bi bi-moon-fill theme-icon-dark"></i>
+              </button>
+              
+              <button class="btn-icon" aria-label="Open Cart" onclick="window.showToast('Cart features are under construction', 'info')">
+                <i class="bi bi-bag-fill"></i>
+                <span class="badge-count cart-count">0</span>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Theme Toggle -->
+        <button class="btn-icon theme-toggle-btn d-none d-lg-flex" aria-label="Toggle Theme">
+          <i class="bi bi-sun-fill theme-icon-light"></i>
+          <i class="bi bi-moon-fill theme-icon-dark"></i>
+        </button>
+        
+        <!-- Cart Trigger -->
+        <button class="btn-icon d-none d-lg-flex" aria-label="Open Cart" onclick="window.showToast('Cart features are under construction', 'info')">
+          <i class="bi bi-bag-fill"></i>
+          <span class="badge-count cart-count">0</span>
+        </button>
+        
+        <!-- Mobile Menu Toggle -->
+        <button class="btn-icon mobile-nav-toggle bi bi-list d-lg-none" aria-label="Toggle Menu"></button>
+      </div>
+    </div>
+  </header>
+
+  <main style="margin-top: 90px;" id="kit-customizer-wrapper">
+
+
+
+    <!-- SECTION 2: SHOP BY SPORT -->
+    <section id="sports-section" class="section-padding" style="background-color: var(--bg-primary); border-top: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-tagline">Choose Your Discipline</span>
+          <h2 class="section-title">Shop By Sport</h2>
+          <p class="section-subtitle mx-auto">Get engineered, high-performance wear built specific to the demands of your favorite sport.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Cricket -->
+          <div class="col-xl-4 col-md-6 reveal reveal-fade-up">
+            <div class="sport-card">
+              <img src="assets/images/cricket.png" alt="Cricket Kits" class="sport-card-img">
+              <div class="sport-card-overlay">
+                <h3 class="sport-card-title">🏏 Cricket Kits</h3>
+                <p class="sport-card-count">Starts at $35.00 / kit</p>
+                <a href="#customizer-section" class="sport-card-btn select-sport-trigger" data-sport="cricket">
+                  View Collection <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Football -->
+          <div class="col-xl-4 col-md-6 reveal reveal-fade-up delay-100">
+            <div class="sport-card">
+              <img src="assets/images/football.png" alt="Football Kits" class="sport-card-img">
+              <div class="sport-card-overlay">
+                <h3 class="sport-card-title">⚽ Football Kits</h3>
+                <p class="sport-card-count">Starts at $29.00 / kit</p>
+                <a href="#customizer-section" class="sport-card-btn select-sport-trigger" data-sport="football">
+                  View Collection <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Badminton -->
+          <div class="col-xl-4 col-md-6 reveal reveal-fade-up delay-200">
+            <div class="sport-card">
+              <img src="assets/images/badminton.png" alt="Badminton Kits" class="sport-card-img">
+              <div class="sport-card-overlay">
+                <h3 class="sport-card-title">🏸 Badminton Kits</h3>
+                <p class="sport-card-count">Starts at $25.00 / kit</p>
+                <a href="#customizer-section" class="sport-card-btn select-sport-trigger" data-sport="badminton">
+                  View Collection <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Volleyball -->
+          <div class="col-xl-4 col-md-6 reveal reveal-fade-up">
+            <div class="sport-card">
+              <img src="assets/images/volleyball-kit.png" alt="Volleyball Kits" class="sport-card-img">
+              <div class="sport-card-overlay">
+                <h3 class="sport-card-title">🏐 Volleyball Kits</h3>
+                <p class="sport-card-count">Starts at $28.00 / kit</p>
+                <a href="#customizer-section" class="sport-card-btn select-sport-trigger" data-sport="volleyball">
+                  View Collection <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Basketball -->
+          <div class="col-xl-4 col-md-6 reveal reveal-fade-up delay-100">
+            <div class="sport-card">
+              <img src="assets/images/basketball-kit.png" alt="Basketball Kits" class="sport-card-img">
+              <div class="sport-card-overlay">
+                <h3 class="sport-card-title">🏀 Basketball Kits</h3>
+                <p class="sport-card-count">Starts at $32.00 / kit</p>
+                <a href="#customizer-section" class="sport-card-btn select-sport-trigger" data-sport="basketball">
+                  View Collection <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Gym & Training Wear -->
+          <div class="col-xl-4 col-md-6 reveal reveal-fade-up delay-200">
+            <div class="sport-card">
+              <img src="assets/images/gym.png" alt="Gym Wear" class="sport-card-img">
+              <div class="sport-card-overlay">
+                <h3 class="sport-card-title">💪 Gym & Training</h3>
+                <p class="sport-card-count">Starts at $22.00 / item</p>
+                <a href="#customizer-section" class="sport-card-btn select-sport-trigger" data-sport="gym">
+                  View Collection <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: KIT COLLECTION -->
+    <section id="collections-section" class="section-padding" style="background-color: var(--bg-secondary);">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-tagline">Signature Mockups</span>
+          <h2 class="section-title">Kit Collection</h2>
+          <p class="section-subtitle mx-auto">Explore pre-configured combinations designed by our pro designers. Click any card to customize details.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Item 1 -->
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up">
+            <div class="product-card">
+              <div class="product-card-img-wrapper p-4 position-relative">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <span class="badge bg-dark text-white border border-color m-0">CRICKET</span>
+                  <div class="d-flex gap-1">
+                    <span class="badge bg-secondary" style="font-size:0.7rem;">Front</span>
+                    <span class="badge bg-secondary" style="font-size:0.7rem;">Back</span>
+                    <span class="badge bg-secondary" style="font-size:0.7rem;">Shorts</span>
+                  </div>
+                </div>
+                <!-- Clean interactive mini display -->
+                <div class="text-center">
+                  <i class="bi bi-shirt text-transparent bg-clip-text" style="font-size: 8rem; background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text;"></i>
+                </div>
+              </div>
+              <div class="product-card-content p-4 border-top border-color">
+                <h3 class="product-card-title h5 text-uppercase">Elite Sublimation Cricket Kit</h3>
+                <div class="d-flex justify-content-between align-items-center mt-2 mb-3">
+                  <span class="text-secondary" style="font-size:0.85rem;">Available Sizes: S, M, L, XL, XXL</span>
+                  <span class="text-white fw-bold">$49.99</span>
+                </div>
+                <button type="button" class="btn-premium btn-volt w-100 justify-content-center load-preset-trigger" data-preset="cricket-elite">
+                  Customize Kit <i class="bi bi-sliders"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Item 2 -->
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up delay-100">
+            <div class="product-card">
+              <div class="product-card-img-wrapper p-4 position-relative">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <span class="badge bg-dark text-white border border-color m-0">FOOTBALL</span>
+                  <div class="d-flex gap-1">
+                    <span class="badge bg-secondary" style="font-size:0.7rem;">Front</span>
+                    <span class="badge bg-secondary" style="font-size:0.7rem;">Back</span>
+                    <span class="badge bg-secondary" style="font-size:0.7rem;">Shorts</span>
+                  </div>
+                </div>
+                <div class="text-center">
+                  <i class="bi bi-shirt text-transparent bg-clip-text" style="font-size: 8rem; background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%); -webkit-background-clip: text; background-clip: text;"></i>
+                </div>
+              </div>
+              <div class="product-card-content p-4 border-top border-color">
+                <h3 class="product-card-title h5 text-uppercase">Striker Pro Football Kit</h3>
+                <div class="d-flex justify-content-between align-items-center mt-2 mb-3">
+                  <span class="text-secondary" style="font-size:0.85rem;">Available Sizes: XS to XXXL</span>
+                  <span class="text-white fw-bold">$39.99</span>
+                </div>
+                <button type="button" class="btn-premium btn-volt w-100 justify-content-center load-preset-trigger" data-preset="football-striker">
+                  Customize Kit <i class="bi bi-sliders"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Item 3 -->
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up delay-200">
+            <div class="product-card">
+              <div class="product-card-img-wrapper p-4 position-relative">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <span class="badge bg-dark text-white border border-color m-0">BADMINTON</span>
+                  <div class="d-flex gap-1">
+                    <span class="badge bg-secondary" style="font-size:0.7rem;">Front</span>
+                    <span class="badge bg-secondary" style="font-size:0.7rem;">Back</span>
+                    <span class="badge bg-secondary" style="font-size:0.7rem;">Shorts</span>
+                  </div>
+                </div>
+                <div class="text-center">
+                  <i class="bi bi-shirt text-transparent bg-clip-text" style="font-size: 8rem; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); -webkit-background-clip: text; background-clip: text;"></i>
+                </div>
+              </div>
+              <div class="product-card-content p-4 border-top border-color">
+                <h3 class="product-card-title h5 text-uppercase">AeroFit Badminton Kit</h3>
+                <div class="d-flex justify-content-between align-items-center mt-2 mb-3">
+                  <span class="text-secondary" style="font-size:0.85rem;">Available Sizes: Youth M to Adult L</span>
+                  <span class="text-white fw-bold">$34.99</span>
+                </div>
+                <button type="button" class="btn-premium btn-volt w-100 justify-content-center load-preset-trigger" data-preset="badminton-aero">
+                  Customize Kit <i class="bi bi-sliders"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TEAM KIT CUSTOMIZER ⭐ -->
+    <section id="customizer-section" class="section-padding" style="background-color: var(--bg-primary); border-top: 1px solid var(--border-color);">
+      <div class="container">
+        
+        <div class="text-center mb-5 reveal">
+          <span class="section-tagline">3D Customizer Engine</span>
+          <h2 class="section-title">Team Kit Customizer</h2>
+          <p class="section-subtitle mx-auto">Tweak styles, collar styles, sleeves, logos, colors, and squad sizes on the fly. Experience live interactive rendering.</p>
+        </div>
+
+        <div class="row g-4">
+          
+          <!-- LEFT COLLATOR: VISUALIZER (sticky) -->
+          <div class="col-lg-5">
+            <div class="customizer-workspace">
+              <!-- View Selection toggler -->
+              <div class="d-flex gap-2 mb-4 bg-tertiary p-1 rounded-pill">
+                <button type="button" class="btn btn-dark active-menu view-toggle-btn active" data-view="front" style="border-radius: 30px; font-size: 0.85rem; font-family: var(--font-display); font-weight: 700; text-transform: uppercase;">Front View</button>
+                <button type="button" class="btn btn-dark view-toggle-btn" data-view="back" style="border-radius: 30px; font-size: 0.85rem; font-family: var(--font-display); font-weight: 700; text-transform: uppercase;">Back View</button>
+                <button type="button" class="btn btn-dark btn-rotate-360" style="border-radius: 30px; font-size: 0.85rem; font-family: var(--font-display); font-weight: 700; text-transform: uppercase;"><i class="bi bi-arrow-repeat"></i> Spin 360°</button>
+              </div>
+
+              <!-- 3D rotation perspective container -->
+              <div class="canvas-container-3d">
+                <div class="canvas-card-inner" id="jersey-3d-card">
+                  
+                  <!-- Front View Face -->
+                  <div class="canvas-face front">
+                    <div id="jersey-visualizer-front" style="width: 100%; max-width: 380px;">
+                      <svg viewBox="0 0 400 400" width="100%" height="340px">
+                        <defs>
+                          <linearGradient id="jersey-grad-pattern" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" class="gradient-pattern-stop" stop-color="#0b0c10" />
+                            <stop offset="100%" class="gradient-pattern-stop" stop-color="#e2f857" />
+                          </linearGradient>
+                        </defs>
+                        <!-- Short Left Sleeve -->
+                        <path id="jersey-front-sleeves" d="M100,100 L65,155 L105,175 L128,130 Z" fill="#0b0c10" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"></path>
+                        <!-- Short Right Sleeve -->
+                        <path id="jersey-front-sleeves-right" d="M300,100 L335,155 L295,175 L272,130 Z" fill="#0b0c10" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"></path>
+                        
+                        <!-- Long sleeves extensions (Toggled dynamically) -->
+                        <path id="jersey-left-sleeve-long" d="M65,155 L45,230 L75,240 L105,175 Z" fill="#0b0c10" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" style="display: none;"></path>
+                        <path id="jersey-right-sleeve-long" d="M335,155 L355,230 L325,240 L295,175 Z" fill="#0b0c10" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" style="display: none;"></path>
+                        
+                        <!-- Body Main -->
+                        <path id="jersey-front-body" d="M128,130 L100,100 L300,100 L272,130 L282,360 L118,360 Z" fill="#0b0c10" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"></path>
+                        
+                        <!-- Solid Base -->
+                        <g id="jersey-pattern-solid" style="display: block; pointer-events: none;"></g>
+                        
+                        <!-- Vertical Stripes -->
+                        <g id="jersey-pattern-stripes" style="display: none; pointer-events: none;">
+                          <line x1="160" y1="120" x2="160" y2="360" stroke="#e2f857" stroke-width="8"></line>
+                          <line x1="200" y1="130" x2="200" y2="360" stroke="#e2f857" stroke-width="8"></line>
+                          <line x1="240" y1="120" x2="240" y2="360" stroke="#e2f857" stroke-width="8"></line>
+                        </g>
+
+                        <!-- Chevron patterns -->
+                        <g id="jersey-pattern-chevron" style="display: none; pointer-events: none;">
+                          <path d="M135,160 L200,200 L265,160" fill="none" stroke="#e2f857" stroke-width="12"></path>
+                          <path d="M130,220 L200,260 L270,220" fill="none" stroke="#e2f857" stroke-width="12"></path>
+                        </g>
+
+                        <!-- Gradient flows -->
+                        <path id="jersey-pattern-gradient" d="M128,130 L100,100 L300,100 L272,130 L282,360 L118,360 Z" fill="url(#jersey-grad-pattern)" style="display: none; pointer-events: none;"></path>
+
+                        <!-- Collar -->
+                        <path id="jersey-collar" d="M165,100 Q200,132 235,100" fill="none" stroke="#e2f857" stroke-width="7"></path>
+                        
+                        <!-- Team Name text render -->
+                        <text id="jersey-team-name-text" x="200" y="210" fill="#fff" font-size="14" font-weight="900" text-anchor="middle" font-family="var(--font-display)" style="letter-spacing: 2px; display: none;">YOUR CLUB</text>
+
+                        <!-- Logo placement -->
+                        <image id="jersey-logo-image" href="" x="180" y="135" width="40" height="40" style="display: none;"></image>
+                        
+                        <!-- Sponsor placement -->
+                        <image id="jersey-sponsor-image" href="" x="180" y="240" width="40" height="20" style="display: none;"></image>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Back View Face -->
+                  <div class="canvas-face back">
+                    <div id="jersey-visualizer-back" style="width: 100%; max-width: 380px;">
+                      <svg viewBox="0 0 400 400" width="100%" height="340px">
+                        <!-- Short Left Sleeve -->
+                        <path id="jersey-back-sleeves-left" d="M100,100 L65,155 L105,175 L128,130 Z" fill="#0b0c10" stroke="rgba(255,255,255,0.08)"></path>
+                        <!-- Short Right Sleeve -->
+                        <path id="jersey-back-sleeves-right" d="M300,100 L335,155 L295,175 L272,130 Z" fill="#0b0c10" stroke="rgba(255,255,255,0.08)"></path>
+                        
+                        <!-- Long sleeves extensions (Toggled dynamically) -->
+                        <path id="jersey-back-left-sleeve-long" d="M65,155 L45,230 L75,240 L105,175 Z" fill="#0b0c10" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" style="display: none;"></path>
+                        <path id="jersey-back-right-sleeve-long" d="M335,155 L355,230 L325,240 L295,175 Z" fill="#0b0c10" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" style="display: none;"></path>
+                        
+                        <!-- Body -->
+                        <path id="jersey-back-body" d="M128,130 L100,100 L300,100 L272,130 L282,360 L118,360 Z" fill="#0b0c10" stroke="rgba(255,255,255,0.08)"></path>
+                        <path id="jersey-back-collar" d="M165,100 Q200,106 235,100" fill="none" stroke="#e2f857" stroke-width="4"></path>
+                        
+                        <!-- Player details -->
+                        <text id="back-player-name" x="200" y="160" fill="#fff" font-size="20" font-weight="900" text-anchor="middle" font-family="var(--font-display)">ATHLETE</text>
+                        <text id="back-player-number" x="200" y="250" fill="#e2f857" font-size="70" font-weight="900" text-anchor="middle" font-family="var(--font-display)">10</text>
+                      </svg>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              
+              <div class="mt-4 text-center text-secondary" style="font-size:0.8rem;">
+                <i class="bi bi-info-circle"></i> Use the Spin button or toggle views to verify all customization coordinates.
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLLATOR: DYNAMIC CONTROLS -->
+          <div class="col-lg-7">
+            <div class="customizer-sidebar" style="max-height: 620px; overflow-y: auto; padding-right: 15px;">
+              <h2 class="h3 text-uppercase mb-4 pb-2 border-bottom border-color">Studio Configuration</h2>
+
+              <!-- Section 1: Base Configurations -->
+              <div class="mb-5 pb-4 border-bottom border-color">
+                <h3 class="h5 text-uppercase mb-4 text-volt"><i class="bi bi-gear-fill"></i> 1. Base Styles</h3>
+                
+                <!-- Sport Select -->
+                <div class="mb-4">
+                  <h4 class="filter-title-sub">Choose Team Sport</h4>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button class="select-sport-btn active" data-sport="football">Football</button>
+                    <button class="select-sport-btn" data-sport="cricket">Cricket</button>
+                    <button class="select-sport-btn" data-sport="badminton">Badminton</button>
+                    <button class="select-sport-btn" data-sport="gym">Gym Training</button>
+                  </div>
+                </div>
+
+                <!-- Sleeve Style Selection -->
+                <div class="mb-4">
+                  <h4 class="filter-title-sub">Sleeve Cut Style</h4>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button class="select-sleeve-btn active" data-sleeves="short">Short Sleeve (Classic)</button>
+                    <button class="select-sleeve-btn" data-sleeves="long">Long Sleeve (Pro)</button>
+                  </div>
+                </div>
+
+                <!-- Style Select -->
+                <div class="mb-4">
+                  <h4 class="filter-title-sub">Neck Collar Style</h4>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button class="select-style-btn active" data-style="crew-neck">Crew Neck</button>
+                    <button class="select-style-btn" data-style="v-neck">V-Neck Collar</button>
+                    <button class="select-style-btn" data-style="polo">Polo Shirt</button>
+                  </div>
+                </div>
+
+                <!-- Pattern Select -->
+                <div class="mb-4">
+                  <h4 class="filter-title-sub">Sublimation Graphic pattern</h4>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button class="select-pattern-btn active" data-pattern="solid">Solid Base</button>
+                    <button class="select-pattern-btn" data-pattern="stripes">Classic Stripes</button>
+                    <button class="select-pattern-btn" data-pattern="chevron">Double Chevron</button>
+                    <button class="select-pattern-btn" data-pattern="gradient">Vertical Flow Gradient</button>
+                  </div>
+                </div>
+
+                <!-- Color Configurations -->
+                <div class="mb-4">
+                  <h4 class="filter-title-sub">Color Configuration</h4>
+                  <div class="d-flex gap-4">
+                    <div>
+                      <label class="d-block text-secondary mb-1" style="font-size: 0.8rem;">Primary Body</label>
+                      <input type="color" id="primary-color-input" class="form-control" value="#0b0c10" style="width: 70px; height: 40px; padding: 0; cursor: pointer;">
+                    </div>
+                    <div>
+                      <label class="d-block text-secondary mb-1" style="font-size: 0.8rem;">Pattern Accent</label>
+                      <input type="color" id="secondary-color-input" class="form-control" value="#e2f857" style="width: 70px; height: 40px; padding: 0; cursor: pointer;">
+                    </div>
+                    <div>
+                      <label class="d-block text-secondary mb-1" style="font-size: 0.8rem;">Neck Collar</label>
+                      <input type="color" id="collar-color-input" class="form-control" value="#e2f857" style="width: 70px; height: 40px; padding: 0; cursor: pointer;">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section 2: Branding & Custom Logos -->
+              <div class="mb-5 pb-4 border-bottom border-color">
+                <h3 class="h5 text-uppercase mb-4 text-volt"><i class="bi bi-patch-check-fill"></i> 2. Branding & Logos</h3>
+                
+                <!-- Team Name Input -->
+                <div class="mb-4">
+                  <h4 class="filter-title-sub">Team Name (Front Jersey Display)</h4>
+                  <div class="form-group-premium m-0">
+                    <input type="text" class="form-control-premium p-3 text-white" id="team-name-input" placeholder=" " style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                    <label class="form-label-premium">Type Team Name</label>
+                  </div>
+                </div>
+
+                <!-- Logo Crest Upload -->
+                <div class="mb-4">
+                  <h4 class="filter-title-sub">Upload Club Crest (Left/Center Chest)</h4>
+                  <div class="row g-3">
+                    <div class="col-md-8">
+                      <input type="file" class="form-control bg-dark border-color text-white" id="logo-upload-input" accept="image/*">
+                    </div>
+                    <div class="col-md-4">
+                      <select id="logo-position-select" class="form-control-premium p-2 text-white" aria-label="Logo Position Placement" style="height: 38px; background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                        <option value="chest-left">Left Breast</option>
+                        <option value="chest-center">Center Chest</option>
+                        <option value="chest-right">Right Breast</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Sponsor Logo Upload -->
+                <div class="mb-4">
+                  <h4 class="filter-title-sub">Upload Sponsor Logo (Mid-Chest Placement)</h4>
+                  <input type="file" class="form-control bg-dark border-color text-white" id="sponsor-upload-input" accept="image/*">
+                </div>
+
+                <!-- Fabric Material selection inside Customizer -->
+                <div class="mb-4">
+                  <h4 class="filter-title-sub">Select Fabric Blend</h4>
+                  <select id="fabric-select" class="form-control-premium p-3 text-white" aria-label="Fabric Select" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                    <option value="dryfit" data-price="0">Dry Fit Polyester (Included)</option>
+                    <option value="mesh" data-price="3">Premium Ventilated Mesh (+$3.00/pc)</option>
+                    <option value="breathable" data-price="2">Breathable Stretch Spandex (+$2.00/pc)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Section 3: Player Details & Sizing -->
+              <div class="mb-5 pb-4 border-bottom border-color">
+                <h3 class="h5 text-uppercase mb-4 text-volt"><i class="bi bi-people-fill"></i> 3. Squad List & Sizing</h3>
+                
+                <!-- Back Typography Typography Text inputs -->
+                <div class="mb-4">
+                  <h4 class="filter-title-sub">Back Print Typography Preview</h4>
+                  <div class="row g-3">
+                    <div class="col-md-8">
+                      <input type="text" class="form-control-premium p-2 text-white" id="player-name-input" placeholder="ATHLETE" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);" max="12">
+                    </div>
+                    <div class="col-md-4">
+                      <input type="number" class="form-control-premium p-2 text-white" id="player-number-input" placeholder="10" min="0" max="99" style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Squad Sizing Table -->
+                <div class="mb-4">
+                  <h4 class="filter-title-sub">Athlete Distribution (Sizing Chart list)</h4>
+                  <div class="table-responsive">
+                    <table class="table table-striped text-center align-middle" style="--bs-table-bg: var(--bg-tertiary); border-color: var(--border-color); font-size: 0.9rem;">
+                      <thead>
+                        <tr>
+                          <th>Player Name</th>
+                          <th>Jersey No.</th>
+                          <th>Size</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="sizing-table-body">
+                        <tr>
+                          <td><input type="text" class="form-control-premium text-center p-2" placeholder="Player 1" value="Player 1"></td>
+                          <td><input type="number" class="form-control-premium text-center p-2" placeholder="10" value="10"></td>
+                          <td>
+                            <select class="form-control-premium p-2 text-center select-size-table" aria-label="Select Size table">
+                              <option value="S">S</option>
+                              <option value="M" selected>M</option>
+                              <option value="L">L</option>
+                              <option value="XL">XL</option>
+                            </select>
+                          </td>
+                          <td>-</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <button type="button" class="btn btn-outline-light btn-sm w-100 py-2 mt-2" id="add-sizing-row">
+                    <i class="bi bi-person-plus-fill"></i> Add Athlete Row
+                  </button>
+                </div>
+              </div>
+
+              <!-- Section 4: Checkout & Estimated Pricing -->
+              <div class="mb-2">
+                <h3 class="h5 text-uppercase mb-4 text-volt"><i class="bi bi-cart-check-fill"></i> 4. Checkout & Pricing</h3>
+                
+                <!-- Bulk Pricing parameters -->
+                <div class="mb-4">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                      <h4 style="font-size: 1.15rem; font-weight: 700;" class="m-0">ESTIMATED PRICE QUOTE</h4>
+                      <span id="calc-discount-badge" class="badge bg-success mt-1" style="display: none;">10% Discount Applied</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <label for="team-qty-input" class="text-secondary" style="font-size: 0.85rem;">Total Items</label>
+                      <input type="number" id="team-qty-input" class="form-control text-center" value="15" min="1" style="width: 75px; background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-primary);">
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-between p-3 rounded mb-3" style="background-color: var(--bg-tertiary);">
+                    <div>
+                      <span class="text-muted d-block" style="font-size: 0.8rem;">Customized Price per Item</span>
+                      <span class="fw-bold" id="calc-unit-price" style="color: var(--text-primary);">$45.00</span>
+                    </div>
+                    <div class="text-end">
+                      <span class="text-muted d-block" style="font-size: 0.8rem;">Order Subtotal</span>
+                      <span class="fw-bold text-transparent bg-clip-text h4 m-0" style="background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;" id="calc-total">$675.00</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="alert alert-dark border-color mb-4" style="background: var(--bg-tertiary); font-size: 0.85rem; color: var(--text-secondary);">
+                  <h5 class="text-uppercase" style="font-size:0.9rem; color: var(--text-primary);"><i class="bi bi-shield-check text-volt"></i> Bulk Discount Rules</h5>
+                  <ul class="m-0 ps-3">
+                    <li>20+ Units: 10% Off</li>
+                    <li>50+ Units: 20% Off</li>
+                    <li>100+ Units: 30% Off + Free Shipping</li>
+                  </ul>
+                </div>
+
+                <button class="btn-premium btn-volt w-100 justify-content-center py-3" id="btn-submit-kit-order">
+                  Add Team Order to Cart <i class="bi bi-cart-plus-fill"></i>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FABRIC & MATERIAL -->
+    <section id="fabrics-section" class="section-padding" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-tagline">Premium Textiles</span>
+          <h2 class="section-title">Fabric & Material</h2>
+          <p class="section-subtitle mx-auto">Hover over the fabrics to check close-up weaving texture details. Engineered for maximum sweat dispersal and lightweight movement.</p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Fabric 1 -->
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up">
+            <div class="fabric-card p-4">
+              <div class="fabric-texture-preview mb-3 rounded">
+                <div class="fabric-texture-overlay dryfit-pattern h-100 w-100"></div>
+                <div class="position-absolute top-50 start-50 translate-middle text-center font-display fw-bold text-white" style="font-size:0.75rem; letter-spacing:1px; text-transform:uppercase;">Dry-Fit Polyester</div>
+              </div>
+              <h3 class="h5 text-uppercase mb-2">Dry-Fit Polyester</h3>
+              <p class="text-secondary" style="font-size: 0.85rem; min-height: 40px;">Hydrophobic yarns that disperse sweat droplets away instantly.</p>
+              <div class="border-top border-color pt-2 mt-3" style="font-size:0.8rem;">
+                <div><strong>Best Use:</strong> Cricket & Football Match jerseys</div>
+                <div><strong>Durability:</strong> Ultra High (Anti-pilling)</div>
+              </div>
+            </div>
+          </div>
+          <!-- Fabric 2 -->
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up delay-100">
+            <div class="fabric-card p-4">
+              <div class="fabric-texture-preview mb-3 rounded">
+                <div class="fabric-texture-overlay mesh-pattern h-100 w-100"></div>
+                <div class="position-absolute top-50 start-50 translate-middle text-center font-display fw-bold text-white" style="font-size:0.75rem; letter-spacing:1px; text-transform:uppercase;">Premium Ventilated Mesh</div>
+              </div>
+              <h3 class="h5 text-uppercase mb-2">Premium Mesh</h3>
+              <p class="text-secondary" style="font-size: 0.85rem; min-height: 40px;">Perforated micro holes that invite maximum drafts during runs.</p>
+              <div class="border-top border-color pt-2 mt-3" style="font-size:0.8rem;">
+                <div><strong>Best Use:</strong> Side ventilation panels</div>
+                <div><strong>Durability:</strong> High Breathability Index</div>
+              </div>
+            </div>
+          </div>
+          <!-- Fabric 3 -->
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up delay-200">
+            <div class="fabric-card p-4">
+              <div class="fabric-texture-preview mb-3 rounded">
+                <div class="fabric-texture-overlay breathable-pattern h-100 w-100"></div>
+                <div class="position-absolute top-50 start-50 translate-middle text-center font-display fw-bold text-white" style="font-size:0.75rem; letter-spacing:1px; text-transform:uppercase;">Breathable Blend</div>
+              </div>
+              <h3 class="h5 text-uppercase mb-2">Breathable Fabric</h3>
+              <p class="text-secondary" style="font-size: 0.85rem; min-height: 40px;">Light organic blends which minimize body temperature accumulation.</p>
+              <div class="border-top border-color pt-2 mt-3" style="font-size:0.8rem;">
+                <div><strong>Best Use:</strong> Running & Marathon kits</div>
+                <div><strong>Durability:</strong> Skin-friendly comfort</div>
+              </div>
+            </div>
+          </div>
+          <!-- Fabric 4 -->
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up">
+            <div class="fabric-card p-4">
+              <div class="fabric-texture-preview mb-3 rounded" style="background:#222;">
+                <div class="fabric-texture-overlay h-100 w-100" style="background: radial-gradient(circle, rgba(226,248,87,0.1) 0%, transparent 60%);"></div>
+                <div class="position-absolute top-50 start-50 translate-middle text-center font-display fw-bold text-white" style="font-size:0.75rem; letter-spacing:1px; text-transform:uppercase;">Sweat Absorption</div>
+              </div>
+              <h3 class="h5 text-uppercase mb-2">Sweat Absorption</h3>
+              <p class="text-secondary" style="font-size: 0.85rem; min-height: 40px;">Dual knit layer fabrics which quickly trap moisture and dry inside out.</p>
+              <div class="border-top border-color pt-2 mt-3" style="font-size:0.8rem;">
+                <div><strong>Best Use:</strong> Long format matches (Test Cricket)</div>
+                <div><strong>Durability:</strong> Shrink resistant fiber structure</div>
+              </div>
+            </div>
+          </div>
+          <!-- Fabric 5 -->
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up delay-100">
+            <div class="fabric-card p-4">
+              <div class="fabric-texture-preview mb-3 rounded" style="background:#111;">
+                <div class="fabric-texture-overlay h-100 w-100" style="background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 100%);"></div>
+                <div class="position-absolute top-50 start-50 translate-middle text-center font-display fw-bold text-white" style="font-size:0.75rem; letter-spacing:1px; text-transform:uppercase;">Featherweight Material</div>
+              </div>
+              <h3 class="h5 text-uppercase mb-2">Lightweight Material</h3>
+              <p class="text-secondary" style="font-size: 0.85rem; min-height: 40px;">Engineered to weigh under 110 grams per shirt for drag reduction.</p>
+              <div class="border-top border-color pt-2 mt-3" style="font-size:0.8rem;">
+                <div><strong>Best Use:</strong> Athletic track & field uniforms</div>
+                <div><strong>Durability:</strong> Tear-resistant weaves</div>
+              </div>
+            </div>
+          </div>
+          <!-- Fabric 6 -->
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up delay-200">
+            <div class="fabric-card p-4">
+              <div class="fabric-texture-preview mb-3 rounded">
+                <div class="fabric-texture-overlay stretch-pattern h-100 w-100"></div>
+                <div class="position-absolute top-50 start-50 translate-middle text-center font-display fw-bold text-white" style="font-size:0.75rem; letter-spacing:1px; text-transform:uppercase;">Pro Elastane Stretch</div>
+              </div>
+              <h3 class="h5 text-uppercase mb-2">Stretch Fabric</h3>
+              <p class="text-secondary" style="font-size: 0.85rem; min-height: 40px;">Incorporates 8% spandex structure for multidirectional elasticity.</p>
+              <div class="border-top border-color pt-2 mt-3" style="font-size:0.8rem;">
+                <div><strong>Best Use:</strong> Gym wear, training hoodies, compression</div>
+                <div><strong>Durability:</strong> Shape recovery guarantee</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: SIZE GUIDE -->
+    <section id="size-guide-section" class="section-padding" style="background-color: var(--bg-primary); border-top: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-tagline">Fit Guide Specifications</span>
+          <h2 class="section-title">Size Guide</h2>
+          <p class="section-subtitle mx-auto">Compare measurements to secure standard fits. All values reflect jersey dimensions lay flat.</p>
+        </div>
+
+        <div class="glass-panel p-5 col-lg-10 mx-auto reveal reveal-fade-up">
+          <!-- Size toggler tabs -->
+          <div class="d-flex justify-content-center gap-2 mb-4">
+            <button class="btn btn-dark active-menu px-4 py-2 select-size-tab active" data-tab="adult" style="border-radius: 20px; font-weight:700;">Adult Sizes</button>
+            <button class="btn btn-dark px-4 py-2 select-size-tab" data-tab="youth" style="border-radius: 20px; font-weight:700;">Youth Sizes</button>
+          </div>
+
+          <div class="table-responsive">
+            <!-- Adult Sizes Table -->
+            <table class="table table-striped text-center align-middle m-0 size-table" id="adult-size-table" style="--bs-table-bg: var(--bg-tertiary); border-color: var(--border-color);">
+              <thead>
+                <tr>
+                  <th>Size Badge</th>
+                  <th>Chest (inches)</th>
+                  <th>Waist (inches)</th>
+                  <th>Recommended Height</th>
+                  <th>Suggested Fit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>S</strong></td>
+                  <td>36 - 38</td>
+                  <td>30 - 32</td>
+                  <td>5'5" - 5'7"</td>
+                  <td>Athletic Fit</td>
+                </tr>
+                <tr>
+                  <td><strong>M</strong></td>
+                  <td>38 - 40</td>
+                  <td>32 - 34</td>
+                  <td>5'7" - 5'9"</td>
+                  <td>Standard Fit</td>
+                </tr>
+                <tr>
+                  <td><strong>L</strong></td>
+                  <td>40 - 42</td>
+                  <td>34 - 36</td>
+                  <td>5'9" - 6'0"</td>
+                  <td>Standard Fit</td>
+                </tr>
+                <tr>
+                  <td><strong>XL</strong></td>
+                  <td>42 - 44</td>
+                  <td>36 - 38</td>
+                  <td>6'0" - 6'2"</td>
+                  <td>Relaxed Fit</td>
+                </tr>
+                <tr>
+                  <td><strong>XXL</strong></td>
+                  <td>44 - 46</td>
+                  <td>38 - 40</td>
+                  <td>6'2" - 6'4"</td>
+                  <td>Relaxed Fit</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Youth Sizes Table -->
+            <table class="table table-striped text-center align-middle m-0 size-table" id="youth-size-table" style="--bs-table-bg: var(--bg-tertiary); border-color: var(--border-color); display: none;">
+              <thead>
+                <tr>
+                  <th>Size Badge</th>
+                  <th>Age (Years)</th>
+                  <th>Chest (inches)</th>
+                  <th>Waist (inches)</th>
+                  <th>Recommended Height</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Youth S</strong></td>
+                  <td>6 - 8</td>
+                  <td>26 - 28</td>
+                  <td>22 - 24</td>
+                  <td>4'0" - 4'4"</td>
+                </tr>
+                <tr>
+                  <td><strong>Youth M</strong></td>
+                  <td>8 - 10</td>
+                  <td>28 - 30</td>
+                  <td>24 - 26</td>
+                  <td>4'4" - 4'8"</td>
+                </tr>
+                <tr>
+                  <td><strong>Youth L</strong></td>
+                  <td>10 - 12</td>
+                  <td>30 - 32</td>
+                  <td>26 - 28</td>
+                  <td>4'8" - 5'0"</td>
+                </tr>
+                <tr>
+                  <td><strong>Youth XL</strong></td>
+                  <td>12 - 14</td>
+                  <td>32 - 34</td>
+                  <td>28 - 30</td>
+                  <td>5'0" - 5'4"</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap gap-3">
+            <span class="text-secondary" style="font-size:0.85rem;"><i class="bi bi-exclamation-triangle"></i> Loose fitting jerseys are recommended for cricket pads placements.</span>
+            <button class="btn-premium btn-outline-white btn-sm" onclick="window.print();">
+              Download Size Chart <i class="bi bi-download"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: PRINTING & BRANDING -->
+    <section id="printing-section" class="section-padding" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-tagline">Branding options</span>
+          <h2 class="section-title">Printing & Branding</h2>
+          <p class="section-subtitle mx-auto">We provide premium printing technologies to make jerseys long-lasting. Select your preferred printing style.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up">
+            <div class="glass-panel text-center h-100">
+              <i class="bi bi-fire text-volt" style="font-size: 2.5rem;"></i>
+              <h3 class="h5 text-uppercase mt-3 mb-2">Sublimation Printing</h3>
+              <p class="text-secondary" style="font-size:0.85rem;">Ink fuses directly into fabric molecules under high temperature. Zero peeling risk, unlimited colors.</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up delay-100">
+            <div class="glass-panel text-center h-100">
+              <i class="bi bi-layers-half text-volt" style="font-size: 2.5rem;"></i>
+              <h3 class="h5 text-uppercase mt-3 mb-2">Screen Printing</h3>
+              <p class="text-secondary" style="font-size:0.85rem;">Perfect for large volume solid logos. Classic thick plastisol textures that feel premium.</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up delay-200">
+            <div class="glass-panel text-center h-100">
+              <i class="bi bi-patch-check text-volt" style="font-size: 2.5rem;"></i>
+              <h3 class="h5 text-uppercase mt-3 mb-2">Embroidery Patches</h3>
+              <p class="text-secondary" style="font-size:0.85rem;">Stitched thread emblems. Ideal for school logos, academy crests, and sponsor badges.</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up">
+            <div class="glass-panel text-center h-100">
+              <i class="bi bi-lightning-charge text-volt" style="font-size: 2.5rem;"></i>
+              <h3 class="h5 text-uppercase mt-3 mb-2">Heat Transfer</h3>
+              <p class="text-secondary" style="font-size:0.85rem;">Crisp, thin rubber labels perfect for sponsor names. Delivers a professional athlete aesthetic.</p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 reveal reveal-fade-up delay-100">
+            <div class="glass-panel text-center h-100">
+              <i class="bi bi-hash text-volt" style="font-size: 2.5rem;"></i>
+              <h3 class="h5 text-uppercase mt-3 mb-2">Vinyl Printing</h3>
+              <p class="text-secondary" style="font-size:0.85rem;">Perfect for individual player names and numbers. High-vis reflections available.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: BULK ORDER PROCESS -->
+    <section id="process-section" class="section-padding" style="background-color: var(--bg-primary); border-top: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-tagline">How We Fulfill</span>
+          <h2 class="section-title">Bulk Order Process</h2>
+          <p class="section-subtitle mx-auto">From submitting requests to delivery. Simple 5-step workflow to get customized uniforms.</p>
+        </div>
+
+        <div class="timeline-process reveal reveal-fade-up">
+          <!-- Step 1 -->
+          <div class="timeline-step">
+            <div class="timeline-badge">1</div>
+            <h3 class="timeline-title">Submit Enquiry</h3>
+            <p class="timeline-desc">Input your sport, team quantities and logo files using our enquiry form.</p>
+          </div>
+          <!-- Step 2 -->
+          <div class="timeline-step">
+            <div class="timeline-badge">2</div>
+            <h3 class="timeline-title">Discuss Design</h3>
+            <p class="timeline-desc">Our lead artists email digital vector mockups and pricing breakdowns.</p>
+          </div>
+          <!-- Step 3 -->
+          <div class="timeline-step">
+            <div class="timeline-badge">3</div>
+            <h3 class="timeline-title">Approve Mockup</h3>
+            <p class="timeline-desc">Inspect material swatch renders. Confirm player sizes and numbers list.</p>
+          </div>
+          <!-- Step 4 -->
+          <div class="timeline-step">
+            <div class="timeline-badge">4</div>
+            <h3 class="timeline-title">Production</h3>
+            <p class="timeline-desc">We dye-sublimated materials, stitch joints, and heat transfer prints.</p>
+          </div>
+          <!-- Step 5 -->
+          <div class="timeline-step">
+            <div class="timeline-badge">5</div>
+            <h3 class="timeline-title">Delivery</h3>
+            <p class="timeline-desc">Securely packed boxes shipped straight to your clubhouse or school yard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: CUSTOMER GALLERY -->
+    <section id="gallery-section" class="section-padding" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-tagline">Real Proofs</span>
+          <h2 class="section-title">Customer Gallery</h2>
+          <p class="section-subtitle mx-auto">Check custom uniforms manufactured for sports clubs, corporate events, schools, and leagues.</p>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="d-flex justify-content-center flex-wrap gap-2 mb-5 reveal">
+          <button class="btn btn-dark active-menu select-gallery-filter active" data-filter="all" style="border-radius:20px; font-size:0.8rem; font-weight:700;">ALL WORK</button>
+          <button class="btn btn-dark select-gallery-filter" data-filter="cricket" style="border-radius:20px; font-size:0.8rem; font-weight:700;">CRICKET TEAMS</button>
+          <button class="btn btn-dark select-gallery-filter" data-filter="football" style="border-radius:20px; font-size:0.8rem; font-weight:700;">FOOTBALL CLUBS</button>
+          <button class="btn btn-dark select-gallery-filter" data-filter="school-academy" style="border-radius:20px; font-size:0.8rem; font-weight:700;">SCHOOLS & ACADEMIES</button>
+          <button class="btn btn-dark select-gallery-filter" data-filter="corporate" style="border-radius:20px; font-size:0.8rem; font-weight:700;">CORPORATE TEAMS</button>
+        </div>
+
+        <div class="row g-4">
+          <!-- Team 1 -->
+          <div class="col-lg-4 col-md-6 gallery-item reveal reveal-fade-up" data-category="cricket">
+            <div class="gallery-flip-card">
+              <div class="gallery-flip-inner">
+                <div class="gallery-flip-front">
+                  <div class="h-100 w-100 d-flex align-items-center justify-content-center" style="background:var(--bg-tertiary);">
+                    <i class="bi bi-shield text-volt" style="font-size: 5rem;"></i>
+                  </div>
+                </div>
+                <div class="gallery-flip-back">
+                  <span class="badge bg-success mb-2">Cricket League</span>
+                  <h3 class="h5 text-white mb-2">Metro Smashers CC</h3>
+                  <p class="text-secondary text-center" style="font-size:0.8rem;">Sublimated dry-fit jerseys. Customized player numbers & names.</p>
+                  <span class="text-volt fw-bold mt-2" style="font-size:0.8rem;">Location: London, UK</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Team 2 -->
+          <div class="col-lg-4 col-md-6 gallery-item reveal reveal-fade-up delay-100" data-category="football">
+            <div class="gallery-flip-card">
+              <div class="gallery-flip-inner">
+                <div class="gallery-flip-front">
+                  <div class="h-100 w-100 d-flex align-items-center justify-content-center" style="background:var(--bg-tertiary);">
+                    <i class="bi bi-shield-shaded text-volt" style="font-size: 5rem;"></i>
+                  </div>
+                </div>
+                <div class="gallery-flip-back">
+                  <span class="badge bg-success mb-2">Football Club</span>
+                  <h3 class="h5 text-white mb-2">Furious FC</h3>
+                  <p class="text-secondary text-center" style="font-size:0.8rem;">Raglan long sleeve kits with vinyl transfer back numbering.</p>
+                  <span class="text-volt fw-bold mt-2" style="font-size:0.8rem;">Location: Sydney, AUS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Team 3 -->
+          <div class="col-lg-4 col-md-6 gallery-item reveal reveal-fade-up delay-200" data-category="school-academy">
+            <div class="gallery-flip-card">
+              <div class="gallery-flip-inner">
+                <div class="gallery-flip-front">
+                  <div class="h-100 w-100 d-flex align-items-center justify-content-center" style="background:var(--bg-tertiary);">
+                    <i class="bi bi-mortarboard text-volt" style="font-size: 5rem;"></i>
+                  </div>
+                </div>
+                <div class="gallery-flip-back">
+                  <span class="badge bg-success mb-2">High School</span>
+                  <h3 class="h5 text-white mb-2">Oakwood Eagles</h3>
+                  <p class="text-secondary text-center" style="font-size:0.8rem;">Premium mesh fabrics with custom embroidered badges.</p>
+                  <span class="text-volt fw-bold mt-2" style="font-size:0.8rem;">Location: California, USA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Team 4 -->
+          <div class="col-lg-4 col-md-6 gallery-item reveal reveal-fade-up" data-category="corporate">
+            <div class="gallery-flip-card">
+              <div class="gallery-flip-inner">
+                <div class="gallery-flip-front">
+                  <div class="h-100 w-100 d-flex align-items-center justify-content-center" style="background:var(--bg-tertiary);">
+                    <i class="bi bi-buildings text-volt" style="font-size: 5rem;"></i>
+                  </div>
+                </div>
+                <div class="gallery-flip-back">
+                  <span class="badge bg-success mb-2">Corporate Wear</span>
+                  <h3 class="h5 text-white mb-2">Apex Innovations</h3>
+                  <p class="text-secondary text-center" style="font-size:0.8rem;">Featherweight collared polo kits with chest logo prints.</p>
+                  <span class="text-volt fw-bold mt-2" style="font-size:0.8rem;">Location: Singapore</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Team 5 -->
+          <div class="col-lg-4 col-md-6 gallery-item reveal reveal-fade-up delay-100" data-category="school-academy">
+            <div class="gallery-flip-card">
+              <div class="gallery-flip-inner">
+                <div class="gallery-flip-front">
+                  <div class="h-100 w-100 d-flex align-items-center justify-content-center" style="background:var(--bg-tertiary);">
+                    <i class="bi bi-backpack text-volt" style="font-size: 5rem;"></i>
+                  </div>
+                </div>
+                <div class="gallery-flip-back">
+                  <span class="badge bg-success mb-2">Academy</span>
+                  <h3 class="h5 text-white mb-2">Pioneer Sports Academy</h3>
+                  <p class="text-secondary text-center" style="font-size:0.8rem;">Breathable stretch kit configurations with front sublimation stripes.</p>
+                  <span class="text-volt fw-bold mt-2" style="font-size:0.8rem;">Location: Dubai, UAE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: BULK ORDER ENQUIRY FORM -->
+    <section id="enquiry-section" class="section-padding" style="background-color: var(--bg-primary); border-top: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <span class="section-tagline">Start Custom Order</span>
+          <h2 class="section-title">Bulk Enquiry Form</h2>
+          <p class="section-subtitle mx-auto">Fill details to get a customized vector mockup and exact discount quote for your club.</p>
+        </div>
+
+        <div class="glass-panel p-5 col-lg-8 mx-auto reveal reveal-fade-up">
+          <form id="bulk-enquiry-form" onsubmit="event.preventDefault(); window.triggerMockSuccessOrder();">
+            <div class="row g-4">
+              <!-- Name -->
+              <div class="col-md-6">
+                <div class="form-group-premium m-0">
+                  <input type="text" class="form-control-premium p-3 text-white" id="eq-name" placeholder=" " required style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                  <label class="form-label-premium">Contact Name</label>
+                </div>
+              </div>
+              <!-- Organization -->
+              <div class="col-md-6">
+                <div class="form-group-premium m-0">
+                  <input type="text" class="form-control-premium p-3 text-white" id="eq-org" placeholder=" " required style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                  <label class="form-label-premium">Organization / Club</label>
+                </div>
+              </div>
+              <!-- Sport select -->
+              <div class="col-md-6">
+                <div class="form-group-premium m-0">
+                  <select class="form-control-premium p-3 text-white" id="eq-sport" required style="background: var(--bg-tertiary); border: 1px solid var(--border-color); height:54px;">
+                    <option value="" disabled selected>Select Sport</option>
+                    <option value="cricket">Cricket</option>
+                    <option value="football">Football</option>
+                    <option value="badminton">Badminton</option>
+                    <option value="volleyball">Volleyball</option>
+                    <option value="basketball">Basketball</option>
+                    <option value="gym">Gym / Training</option>
+                  </select>
+                </div>
+              </div>
+              <!-- Team Name -->
+              <div class="col-md-6">
+                <div class="form-group-premium m-0">
+                  <input type="text" class="form-control-premium p-3 text-white" id="eq-team" placeholder=" " required style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                  <label class="form-label-premium">Team Name</label>
+                </div>
+              </div>
+              <!-- Quantity -->
+              <div class="col-md-6">
+                <div class="form-group-premium m-0">
+                  <input type="number" class="form-control-premium p-3 text-white" id="eq-qty" min="10" placeholder=" " required style="background: var(--bg-tertiary); border: 1px solid var(--border-color);">
+                  <label class="form-label-premium">Quantity (Min. 10 pcs)</label>
+                </div>
+              </div>
+              <!-- Delivery Date -->
+              <div class="col-md-6">
+                <div class="form-group-premium m-0">
+                  <input type="date" class="form-control-premium p-3 text-white" id="eq-date" required style="background: var(--bg-tertiary); border: 1px solid var(--border-color); height:54px;">
+                </div>
+              </div>
+              <!-- Budget -->
+              <div class="col-12">
+                <label class="text-secondary d-block mb-2" style="font-size:0.85rem; font-weight:700;">Target Budget Bracket ($/kit)</label>
+                <div class="d-flex align-items-center gap-3">
+                  <input type="range" class="form-range text-volt" id="eq-budget" min="20" max="100" value="45" style="accent-color: var(--accent-primary);" oninput="document.getElementById('budget-val').textContent = '$' + this.value;">
+                  <span class="badge bg-volt text-dark fw-bold px-3 py-2" id="budget-val">$45</span>
+                </div>
+              </div>
+              <!-- Logo Upload -->
+              <div class="col-12">
+                <label class="text-secondary d-block mb-2" style="font-size:0.85rem; font-weight:700;">Upload Club Logo Vector (Optional)</label>
+                <label class="custom-file-upload w-100">
+                  <input type="file" id="eq-logo" style="display:none;" onchange="this.parentElement.querySelector('span').textContent = this.files[0] ? this.files[0].name : 'Click to select logo file';">
+                  <i class="bi bi-cloud-arrow-up text-volt" style="font-size: 1.5rem;"></i>
+                  <span class="d-block mt-2 text-secondary" style="font-size:0.85rem;">Click to select file (.png, .jpg, .pdf)</span>
+                </label>
+              </div>
+              <!-- Sizes Required Description -->
+              <div class="col-12">
+                <div class="form-group-premium m-0">
+                  <textarea class="form-control-premium p-3 text-white" id="eq-sizes" rows="2" placeholder=" " style="background: var(--bg-tertiary); border: 1px solid var(--border-color); height: auto;"></textarea>
+                  <label class="form-label-premium">Sizes Required (e.g. 5x M, 10x L)</label>
+                </div>
+              </div>
+              <!-- Notes -->
+              <div class="col-12">
+                <div class="form-group-premium m-0">
+                  <textarea class="form-control-premium p-3 text-white" id="eq-notes" rows="3" placeholder=" " style="background: var(--bg-tertiary); border: 1px solid var(--border-color); height: auto;"></textarea>
+                  <label class="form-label-premium">Additional Customization Requests</label>
+                </div>
+              </div>
+
+              <!-- Submit button -->
+              <div class="col-12 mt-4">
+                <button type="submit" class="btn-premium btn-volt w-100 justify-content-center py-3">
+                  Request Custom Quote <i class="bi bi-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sidebar Floating Quick Actions -->
+  <div class="floating-features-bar">
+    <div class="floating-feature-btn" data-tooltip="Free Design Help" onclick="window.showToast('Design Support is online. Our artists will contact you.', 'info');">
+      <i class="bi bi-pencil-square"></i>
+    </div>
+    <div class="floating-feature-btn" data-tooltip="Bulk Discount Info" onclick="window.showToast('Bulk orders get up to 30% discount applied.', 'info');">
+      <i class="bi bi-tag-fill"></i>
+    </div>
+    <div class="floating-feature-btn" data-tooltip="WhatsApp Order" onclick="window.open('https://wa.me/1234567890', '_blank');">
+      <i class="bi bi-whatsapp"></i>
+    </div>
+  </div>
+
+  <!-- SUCCESS ORDER / ENQUIRY MODAL -->
+  <div class="success-overlay-modal" id="order-success-modal">
+    <div class="success-card">
+      <i class="bi bi-check-circle-fill text-volt" style="font-size: 4rem;"></i>
+      <h3 class="h3 text-uppercase mt-4 mb-2">Quote Request Submitted</h3>
+      <p class="text-secondary" style="font-size: 0.95rem;">Thank you! Your custom team kit requirements have been registered. Our design team will compile the digital vector mockup sheet and email you the draft within 24 hours.</p>
+      
+      <div class="border-top border-bottom border-color py-3 my-4 text-start" style="font-size: 0.85rem;">
+        <div class="d-flex justify-content-between mb-1">
+          <span class="text-muted">Enquiry Status:</span>
+          <span class="text-volt fw-bold">Active (Vector Lab)</span>
+        </div>
+        <div class="d-flex justify-content-between">
+          <span class="text-muted">Reference ID:</span>
+          <span class="text-white" id="success-ref-id">#SA-992182</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-premium btn-volt w-100 justify-content-center" onclick="document.getElementById('order-success-modal').classList.remove('active');">
+        Back to Dashboard
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer-main">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a href="index.html" class="brand-logo">
+            SPORTS<span>ARENA</span>
+          </a>
+          <p class="footer-brand-desc">
+            We engineer elite sports gear and team sublimation wear. Empowering world-class athletes to break boundaries.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-icon" aria-label="Youtube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h3 class="footer-title">Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop Categories</a></li>
+            <li><a href="team-kits.html">Sublimation Designer</a></li>
+            <li><a href="brands.html">Sponsored Brands</a></li>
+            <li><a href="about.html">About Team</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-6">
+          <h3 class="footer-title">Inner Pages</h3>
+          <ul class="footer-links">
+            <li><a href="product-details.html">Product Specs</a></li>
+            <li><a href="contact.html">Store Finder</a></li>
+            <li><a href="coming-soon.html">Coming Soon</a></li>
+            <li><a href="404.html">404 Screen</a></li>
+            <li><a href="home-2.html">Home Alternate</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <h3 class="footer-title">Newsletter</h3>
+          <p class="footer-newsletter-text">Join the elite list. Subscribe to receive updates about custom gear drops and new arrivals.</p>
+          <form onsubmit="event.preventDefault(); window.showToast('Subscribed!', 'success'); this.reset();" class="d-flex gap-2">
+            <div class="form-group-premium m-0 flex-grow-1">
+              <input type="email" class="form-control-premium p-3" placeholder=" " required style="height: 48px;">
+              <label class="form-label-premium" style="top: 24px;">Your Email Address</label>
+            </div>
+            <button type="submit" class="btn-premium btn-volt" style="height: 48px; width: 50px; justify-content: center; padding: 0;">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="m-0">© 2026 Sports Arena. All Rights Reserved.</p>
+        
+        <div class="footer-bottom-links">
+          <div class="lang-switcher">
+            <select aria-label="Language Selector" onchange="document.documentElement.setAttribute('dir', this.value === 'ar' ? 'rtl' : 'ltr')">
+              <option value="en">English (LTR)</option>
+              <option value="ar">العربية (RTL)</option>
+            </select>
+          </div>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/designer.js"></script>
+</body>
+</html>
