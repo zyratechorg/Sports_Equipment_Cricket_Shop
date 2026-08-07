@@ -450,9 +450,9 @@ body:not([data-theme="light"]) .theme-toggle-btn .theme-icon-light {
   z-index: 1001;
 }
 
-@media (max-width: 991px) {
+@media (max-width: 1024px) {
   .mobile-nav-toggle {
-    display: flex;
+    display: flex !important;
   }
   .nav-menu {
     position: fixed;
@@ -498,6 +498,18 @@ body:not([data-theme="light"]) .theme-toggle-btn .theme-icon-light {
   .dropdown-item {
     padding: 8px 0;
     font-size: 1.1rem;
+  }
+
+  /* Force bootstrap utility layout changes for header elements under 1024px */
+  .header-main .d-none.d-lg-flex,
+  .header-main .d-lg-flex {
+    display: none !important;
+  }
+  .header-main .d-lg-none {
+    display: flex !important;
+  }
+  .header-main li.d-lg-none {
+    display: block !important;
   }
 
   /* Global center-alignment for main pages on mobile and tablet */
@@ -1182,7 +1194,7 @@ body:not([data-theme="light"]) .theme-toggle-btn .theme-icon-light {
 }
 
 /* Center a lone col on md breakpoint (tab view) */
-@media (min-width: 768px) and (max-width: 991px) {
+@media (min-width: 768px) and (max-width: 1024px) {
   .col-md-center {
     margin-left: auto;
     margin-right: auto;
@@ -1203,7 +1215,7 @@ body:not([data-theme="light"]) .theme-toggle-btn .theme-icon-light {
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
 }
 
-@media (max-width: 991px) {
+@media (max-width: 1024px) {
   .hero-title-main {
     font-size: 3.2rem;
     line-height: 1.1;

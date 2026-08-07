@@ -3,9 +3,16 @@
  * Global Scripts & Interactions
  */
 
+// Immediate direction set to prevent layout shifts
+(() => {
+  const savedDir = localStorage.getItem('dir') || 'ltr';
+  document.documentElement.setAttribute('dir', savedDir);
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize Core Systems
 
+  initDirectionSystem();
   initThemeSystem();
   initCustomCursor();
   initScrollEffects();
@@ -62,6 +69,38 @@ function initThemeSystem() {
       
       document.body.setAttribute('data-theme', newTheme);
       localStorage.setItem('theme', newTheme);
+    });
+  });
+}
+
+/* --- Theme/Direction System (RTL Persistence) --- */
+function initDirectionSystem() {
+  const savedDir = localStorage.getItem('dir') || 'ltr';
+  
+  // Set HTML direction attribute
+  document.documentElement.setAttribute('dir', savedDir);
+  
+  // Find language selectors
+  const langSelectors = document.querySelectorAll('select[aria-label="Language Selector"]');
+  langSelectors.forEach(select => {
+    // Sync active selection in dropdown
+    select.value = savedDir === 'rtl' ? 'ar' : 'en';
+    
+    // Remove the inline onchange attribute to avoid conflicts
+    select.removeAttribute('onchange');
+    
+    // Bind robust change listener
+    select.addEventListener('change', function() {
+      const newDir = this.value === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.setAttribute('dir', newDir);
+      localStorage.setItem('dir', newDir);
+      
+      // Sync all other selectors on the page
+      langSelectors.forEach(otherSelect => {
+        if (otherSelect !== this) {
+          otherSelect.value = this.value;
+        }
+      });
     });
   });
 }

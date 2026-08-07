@@ -707,44 +707,96 @@
 .dark-hero h5,
 .dark-hero h6 {
   color: #ffffff !important;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9);
 }
 
 .dark-hero .section-subtitle,
 .dark-hero .text-secondary,
 .dark-hero [style*="color: var(--text-secondary)"] {
-  color: rgba(255, 255, 255, 0.7) !important;
+  color: #f1f5f9 !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+  font-weight: 500;
 }
 
 .dark-hero .text-muted,
 .dark-hero [style*="color: var(--text-muted)"] {
-  color: rgba(255, 255, 255, 0.45) !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
 }
 
-.dark-hero .btn-volt {
+.dark-hero .section-tagline {
+  background: rgba(226, 248, 87, 0.15) !important;
+  color: #e2f857 !important;
+  border: 1px solid rgba(226, 248, 87, 0.5) !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  padding: 6px 18px;
+  border-radius: 50px;
+  display: inline-block;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.dark-hero .btn-volt,
+[data-theme="light"] .dark-hero .btn-volt {
   background-color: var(--accent-volt) !important;
   color: #000000 !important;
-  border-color: transparent !important;
+  border: 1px solid var(--accent-volt) !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 16px rgba(226, 248, 87, 0.4) !important;
 }
 
-.dark-hero .btn-volt:hover {
-  background-color: transparent !important;
-  color: var(--accent-volt) !important;
-  border-color: var(--accent-volt) !important;
-  box-shadow: 0 0 20px rgba(226, 248, 87, 0.25) !important;
+.dark-hero .btn-volt:hover,
+[data-theme="light"] .dark-hero .btn-volt:hover {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 6px 25px rgba(255, 255, 255, 0.5) !important;
+  transform: translateY(-3px) !important;
 }
 
-.dark-hero .btn-outline-white {
+.dark-hero .btn-outline-white,
+[data-theme="light"] .dark-hero .btn-outline-white {
   color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.2) !important;
-  background-color: transparent !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.8) !important;
+  background-color: rgba(15, 17, 21, 0.75) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6) !important;
+  font-weight: 700 !important;
 }
 
-.dark-hero .btn-outline-white:hover {
+.dark-hero .btn-outline-white:hover,
+[data-theme="light"] .dark-hero .btn-outline-white:hover {
   background-color: var(--accent-volt) !important;
   color: #000000 !important;
   border-color: var(--accent-volt) !important;
-  box-shadow: 0 0 20px rgba(226, 248, 87, 0.25) !important;
+  box-shadow: 0 6px 25px rgba(226, 248, 87, 0.4) !important;
+  transform: translateY(-3px) !important;
 }
+
+/* Breadcrumbs in dark hero sections */
+.dark-hero .breadcrumb-item a {
+  color: rgba(255, 255, 255, 0.75) !important;
+  transition: color var(--transition-fast);
+}
+
+.dark-hero .breadcrumb-item a:hover {
+  color: var(--accent-volt) !important;
+}
+
+.dark-hero .breadcrumb-item.active {
+  color: #ffffff !important;
+}
+
+.dark-hero .breadcrumb-item + .breadcrumb-item::before {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* General Theme-Aware Breadcrumb Separators */
+.breadcrumb-item + .breadcrumb-item::before {
+  color: var(--text-muted) !important;
+}
+
 
 /* Hero Sport Cards for Home 2 Centered Hero */
 .hero-sport-link-card {
@@ -1154,7 +1206,13 @@
 @media (max-width: 576px) {
   .select-pattern-btn, .select-style-btn, .select-sport-btn, .select-sleeve-btn {
     flex: 1 1 calc(50% - 0.5rem);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
+    min-height: 54px;
+    padding: 8px 12px;
+    line-height: 1.25;
   }
 }
 
