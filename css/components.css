@@ -700,6 +700,19 @@
   color: rgba(255, 255, 255, 0.45) !important;
 }
 
+.dark-hero .btn-volt {
+  background-color: var(--accent-volt) !important;
+  color: #000000 !important;
+  border-color: transparent !important;
+}
+
+.dark-hero .btn-volt:hover {
+  background-color: transparent !important;
+  color: var(--accent-volt) !important;
+  border-color: var(--accent-volt) !important;
+  box-shadow: 0 0 20px rgba(226, 248, 87, 0.25) !important;
+}
+
 .dark-hero .btn-outline-white {
   color: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.2) !important;
@@ -707,10 +720,10 @@
 }
 
 .dark-hero .btn-outline-white:hover {
-  background-color: var(--accent-primary) !important;
+  background-color: var(--accent-volt) !important;
   color: #000000 !important;
-  border-color: var(--accent-primary) !important;
-  box-shadow: var(--shadow-glow) !important;
+  border-color: var(--accent-volt) !important;
+  box-shadow: 0 0 20px rgba(226, 248, 87, 0.25) !important;
 }
 
 /* Hero Sport Cards for Home 2 Centered Hero */
