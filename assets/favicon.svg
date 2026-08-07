@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <style>
-    .bat { fill: #ffffff; }
-    .grip { stroke: #161821; }
-    .seam { stroke: #ffffff; }
-    @media (prefers-color-scheme: light) {
-      .bat { fill: #161821; }
-      .grip { stroke: #ffffff; }
-    }
-  </style>
-  <rect x="36" y="5" width="8" height="30" rx="3" class="bat" />
-  <line x1="36" y1="15" x2="44" y2="15" class="grip" stroke-width="2" />
-  <line x1="36" y1="23" x2="44" y2="23" class="grip" stroke-width="2" />
-  <path d="M 33,35 L 47,35 L 47,88 C 47,92 33,92 33,88 Z" class="bat" />
-  <line x1="40" y1="40" x2="40" y2="85" stroke="#e2f857" stroke-width="2" stroke-linecap="round" />
-  <path d="M 68,55 C 68,75 52,85 47,85" fill="none" stroke="#e2f857" stroke-width="4" stroke-linecap="round" opacity="0.8" />
-  <circle cx="68" cy="55" r="15" fill="#ff4800" />
-  <line x1="68" y1="40" x2="68" y2="70" class="seam" stroke-width="3" stroke-linecap="round" stroke-dasharray="4,2" />
-  <path d="M 64,42 C 65,47 65,63 64,68 M 72,42 C 71,47 71,63 72,68" fill="none" class="seam" stroke-width="1.5" opacity="0.8" />
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff4800" />
+      <stop offset="100%" stop-color="#e2f857" />
+    </linearGradient>
+  </defs>
+  <!-- Three dynamic wickets with angled tops -->
+  <path d="M30,35 L38,30 L38,75 L30,75 Z" fill="url(#logoGrad)" opacity="0.85" />
+  <path d="M45,28 L53,23 L53,75 L45,75 Z" fill="url(#logoGrad)" />
+  <path d="M60,21 L68,16 L68,75 L60,75 Z" fill="url(#logoGrad)" opacity="0.85" />
+  
+  <!-- A dynamic swoosh representing the ball trail -->
+  <path d="M15,65 C 30,85 70,85 85,50 C 90,38 88,25 80,18" fill="none" stroke="url(#logoGrad)" stroke-width="6" stroke-linecap="round" />
+  
+  <!-- The cricket ball at the end of the trail -->
+  <circle cx="80" cy="18" r="9" fill="#ff4800" />
+  <!-- A sleek seam on the ball -->
+  <path d="M75,18 C77,15 81,15 83,18" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" />
 </svg>

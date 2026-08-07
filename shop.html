@@ -231,10 +231,10 @@
           <!-- PRODUCTS GRID CONTAINER (Right Col) -->
           <div class="col-lg-9">
             <!-- Grid Header Controls -->
-            <div class="d-flex justify-content-between align-items-center mb-4 p-3 rounded" style="background-color: var(--bg-secondary); border: 1px solid var(--border-color);">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3 mb-4 p-3 rounded shop-header-controls" style="background-color: var(--bg-secondary); border: 1px solid var(--border-color);">
               <div class="d-flex align-items-center gap-3">
                 <span class="text-secondary" style="font-size: 0.9rem;">Sort By:</span>
-                <select id="sort-products" class="form-control-premium p-2 filter-select" aria-label="Sort products" style="height: 38px; width: 160px; background: var(--bg-tertiary); border: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-primary);">
+                <select id="sort-products" class="form-control-premium p-2 filter-select m-0" aria-label="Sort products" style="height: 40px; width: 160px; background: var(--bg-tertiary); border: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-primary);">
                   <option value="featured">Featured</option>
                   <option value="price-low">Price: Low to High</option>
                   <option value="price-high">Price: High to Low</option>
@@ -243,9 +243,9 @@
               </div>
 
               <!-- Grid View vs List View switches -->
-              <div class="d-flex gap-2 view-toggle-list-grid">
-                <button class="btn-icon active" id="grid-view-btn" aria-label="Grid View"><i class="bi bi-grid-3x3-gap-fill"></i></button>
-                <button class="btn-icon" id="list-view-btn" aria-label="List View"><i class="bi bi-list-task"></i></button>
+              <div class="d-flex align-items-center gap-2 view-toggle-list-grid">
+                <button class="btn-icon active m-0" id="grid-view-btn" aria-label="Grid View"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+                <button class="btn-icon m-0" id="list-view-btn" aria-label="List View"><i class="bi bi-list-task"></i></button>
               </div>
             </div>
 
@@ -468,8 +468,8 @@
   <footer class="footer-main">
     <div class="container">
       <div class="row g-5">
-        <div class="col-lg-4 col-md-6">
-          <a href="index.html" class="brand-logo">
+        <div class="col-xl-4 col-lg-6 col-md-6">
+          <a href="index.html" class="brand-logo mb-3">
             SPORTS<span>ARENA</span>
           </a>
           <p class="footer-brand-desc">
@@ -483,7 +483,7 @@
           </div>
         </div>
 
-        <div class="col-lg-2 col-md-6">
+        <div class="col-xl-2 col-lg-6 col-md-6">
           <h3 class="footer-title">Navigation</h3>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
@@ -494,7 +494,7 @@
           </ul>
         </div>
 
-        <div class="col-lg-2 col-md-6">
+        <div class="col-xl-2 col-lg-6 col-md-6">
           <h3 class="footer-title">Inner Pages</h3>
           <ul class="footer-links">
             <li><a href="product-details.html">Product Specs</a></li>
@@ -505,7 +505,7 @@
           </ul>
         </div>
 
-        <div class="col-lg-4 col-md-6">
+        <div class="col-xl-4 col-lg-6 col-md-6">
           <h3 class="footer-title">Newsletter</h3>
           <p class="footer-newsletter-text">Join the elite list. Subscribe to receive updates about custom gear drops and new arrivals.</p>
           <form onsubmit="event.preventDefault(); window.showToast('Subscribed!', 'success'); this.reset();" class="d-flex gap-2">

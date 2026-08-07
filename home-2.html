@@ -90,7 +90,7 @@
   <main style="margin-top: 90px;">
 
     <!-- SECTION 1: FULLSCREEN SPLIT HERO -->
-    <section class="min-vh-100 d-flex align-items-center justify-content-center position-relative overflow-hidden py-5 dark-hero" style="background: linear-gradient(180deg, rgba(7, 8, 10, 0.85) 0%, rgba(7, 8, 10, 0.70) 50%, rgba(7, 8, 10, 0.85) 100%), url('assets/images/hero-bg-2.png') no-repeat center center / cover;">
+    <section class="min-vh-100 d-flex align-items-center justify-content-center position-relative overflow-hidden py-5 dark-hero" style="background-image: linear-gradient(180deg, rgba(7, 8, 10, 0.25) 0%, rgba(7, 8, 10, 0.05) 50%, rgba(7, 8, 10, 0.25) 100%), url('assets/images/hero-bg-2.png'); background-repeat: no-repeat; background-position: center center; background-size: cover;">
       <!-- Premium Animated Glowing Orbs -->
       <div class="bg-lighting-glow glow-orange" style="top: -10%; right: 20%; width: 450px; height: 450px; opacity: 0.35;"></div>
       <div class="bg-lighting-glow glow-volt" style="bottom: -10%; left: 10%; width: 500px; height: 500px; opacity: 0.3;"></div>
@@ -98,7 +98,7 @@
       <div class="container py-5 text-center position-relative z-2">
         <span class="section-tagline reveal active mb-3">ENGINEERED FOR POWER</span>
         
-        <h1 class="section-title reveal active mb-4" style="font-size: 4.5rem; letter-spacing: -0.02em; line-height: 1.05;">
+        <h1 class="section-title hero-title-main reveal active mb-4">
           THE ART OF <br><span class="text-transparent bg-clip-text" style="background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">DOMINATING</span> SPACES
         </h1>
         
@@ -166,10 +166,10 @@
           <!-- Collection 1: Cricket -->
           <div class="glass-panel p-0 overflow-hidden reveal reveal-fade-up">
             <div class="row g-0 align-items-center">
-              <div class="col-md-5 overflow-hidden" style="height: 300px;">
+              <div class="col-lg-5 overflow-hidden" style="height: 300px;">
                 <img src="assets/images/cricket.png" alt="Cricket wood bats collection details" class="w-100 h-100 object-fit-cover" style="transition: transform var(--transition-slow);">
               </div>
-              <div class="col-md-7 p-4 p-md-5">
+              <div class="col-lg-7 p-4 p-md-5">
                 <span class="text-uppercase text-secondary fw-bold" style="font-size: 0.75rem; letter-spacing: 0.1em;">Professional Grade</span>
                 <h3 class="mt-2 mb-3" style="font-size: 1.8rem; text-transform: uppercase;">Cricket Willow Collection</h3>
                 <p class="text-secondary mb-4">English Willow bats shaped by expert craftsmen. Perfect balance, massive sweet-spots, and shock-absorbent cane handles.</p>
@@ -189,14 +189,14 @@
               </div>
             </div>
           </div>
-
+ 
           <!-- Collection 2: Football -->
           <div class="glass-panel p-0 overflow-hidden reveal reveal-fade-up">
-            <div class="row g-0 align-items-center flex-row-reverse">
-              <div class="col-md-5 overflow-hidden" style="height: 300px;">
+            <div class="row g-0 align-items-center flex-lg-row-reverse">
+              <div class="col-lg-5 overflow-hidden" style="height: 300px;">
                 <img src="assets/images/football.png" alt="Soccer cleats sports items collections" class="w-100 h-100 object-fit-cover">
               </div>
-              <div class="col-md-7 p-4 p-md-5">
+              <div class="col-lg-7 p-4 p-md-5">
                 <span class="text-uppercase text-secondary fw-bold" style="font-size: 0.75rem; letter-spacing: 0.1em;">Pitch Superiority</span>
                 <h3 class="mt-2 mb-3" style="font-size: 1.8rem; text-transform: uppercase;">Aero Stride Soccer Collection</h3>
                 <p class="text-secondary mb-4">Lightweight micro-textured cleats offering optimal ball friction, flexible outer sole plates, and match ball kits built for stability.</p>
@@ -229,7 +229,7 @@
           <p class="text-secondary mx-auto" style="max-width: 600px;">We back your training schedules with premium customer guarantees.</p>
         </div>
 
-        <div class="row g-4 stagger-container reveal">
+        <div class="row g-4 justify-content-center stagger-container reveal">
           <!-- 1 -->
           <div class="col-lg-4 col-md-6 reveal reveal-fade-up">
             <div class="glass-panel text-center p-5 h-100">
@@ -249,7 +249,7 @@
           </div>
 
           <!-- 3 -->
-          <div class="col-lg-4 col-md-6 reveal reveal-fade-up delay-200">
+          <div class="col-lg-4 col-md-6 col-md-center reveal reveal-fade-up delay-200">
             <div class="glass-panel text-center p-5 h-100">
               <i class="bi bi-tag text-transparent bg-clip-text" style="font-size: 3rem; background: var(--accent-gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; margin-bottom: 20px;"></i>
               <h3 style="font-size: 1.25rem; text-transform: uppercase; margin-bottom: 15px;">Team Volume Discounts</h3>
@@ -457,7 +457,7 @@
               <img src="assets/images/cricket.png" alt="English Willow cricket bat specs" class="img-fluid rounded" style="max-height: 400px; object-fit: contain;">
             </div>
           </div>
-          <div class="col-lg-6 stagger-container reveal">
+          <div class="col-lg-6 stagger-container reveal text-start-responsive">
             <span class="section-tagline reveal">CRICKET SPECS</span>
             <h3 class="reveal" style="font-size: 2rem; text-transform: uppercase;">DSC Intense English Willow Bat</h3>
             <p class="text-secondary reveal mb-4">
@@ -479,7 +479,7 @@
               <img src="assets/images/football.png" alt="Aero Stride premium cleats specifications" class="img-fluid rounded" style="max-height: 400px; object-fit: contain;">
             </div>
           </div>
-          <div class="col-lg-6 order-lg-1 stagger-container reveal">
+          <div class="col-lg-6 order-lg-1 stagger-container reveal text-start-responsive">
             <span class="section-tagline reveal">FOOTBALL SPECS</span>
             <h3 class="reveal" style="font-size: 2rem; text-transform: uppercase;">Aero Stride Premium Match Ball</h3>
             <p class="text-secondary reveal mb-4">
@@ -549,7 +549,7 @@
                     </div>
                   </div>
                   <div class="col-12 text-center">
-                    <button type="submit" class="btn-premium btn-volt w-50 justify-content-center py-3">
+                    <button type="submit" class="btn-premium btn-volt w-100 justify-content-center py-3">
                       Submit Order Proposal <i class="bi bi-shield-check"></i>
                     </button>
                   </div>
@@ -567,8 +567,8 @@
   <footer class="footer-main">
     <div class="container">
       <div class="row g-5">
-        <div class="col-lg-4 col-md-6">
-          <a href="index.html" class="brand-logo">
+        <div class="col-xl-4 col-lg-6 col-md-6">
+          <a href="index.html" class="brand-logo mb-3">
             SPORTS<span>ARENA</span>
           </a>
           <p class="footer-brand-desc">
@@ -582,7 +582,7 @@
           </div>
         </div>
 
-        <div class="col-lg-2 col-md-6">
+        <div class="col-xl-2 col-lg-6 col-md-6">
           <h3 class="footer-title">Navigation</h3>
           <ul class="footer-links">
             <li><a href="index.html">Home</a></li>
@@ -593,7 +593,7 @@
           </ul>
         </div>
 
-        <div class="col-lg-2 col-md-6">
+        <div class="col-xl-2 col-lg-6 col-md-6">
           <h3 class="footer-title">Inner Pages</h3>
           <ul class="footer-links">
             <li><a href="product-details.html">Product Specs</a></li>
@@ -604,7 +604,7 @@
           </ul>
         </div>
 
-        <div class="col-lg-4 col-md-6">
+        <div class="col-xl-4 col-lg-6 col-md-6">
           <h3 class="footer-title">Newsletter</h3>
           <p class="footer-newsletter-text">Join the elite list. Subscribe to receive updates about custom gear drops and new arrivals.</p>
           <form onsubmit="event.preventDefault(); window.showToast('Subscribed!', 'success'); this.reset();" class="d-flex gap-2">

@@ -5,7 +5,11 @@
 }
 
 [dir="rtl"] .brand-logo {
-  flex-direction: row-reverse;
+  flex-direction: row;
+}
+[dir="rtl"] .brand-logo::before {
+  margin-right: 0;
+  margin-left: 10px;
 }
 
 [dir="rtl"] .nav-menu {
@@ -110,3 +114,152 @@
   margin-left: 0;
   margin-right: auto;
 }
+
+/* Logical text alignment overrides for RTL */
+[dir="rtl"] .text-end,
+[dir="rtl"] .text-lg-end,
+[dir="rtl"] .text-md-end,
+[dir="rtl"] .text-sm-end {
+  text-align: left !important;
+}
+
+[dir="rtl"] .text-start,
+[dir="rtl"] .text-lg-start,
+[dir="rtl"] .text-md-start,
+[dir="rtl"] .text-sm-start {
+  text-align: right !important;
+}
+
+/* English text punctuation and rendering direction fixes for RTL layouts */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6,
+[dir="rtl"] p,
+[dir="rtl"] li {
+  direction: ltr;
+  text-align: right;
+}
+
+/* Footer layout and alignment fixes for RTL */
+[dir="rtl"] .footer-main {
+  text-align: right !important;
+}
+
+[dir="rtl"] .footer-main [class*="col-"] {
+  text-align: right !important;
+}
+
+[dir="rtl"] .footer-title {
+  text-align: right !important;
+}
+
+[dir="rtl"] .footer-title::after {
+  left: auto !important;
+  right: 0 !important;
+}
+
+[dir="rtl"] .footer-links {
+  align-items: flex-start !important; /* flex-start in RTL points to the right */
+}
+
+[dir="rtl"] .footer-links li {
+  width: 100%;
+  text-align: right !important;
+  direction: rtl !important;
+}
+
+[dir="rtl"] .footer-links a {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+[dir="rtl"] .footer-brand-desc,
+[dir="rtl"] .footer-newsletter-text {
+  text-align: right !important;
+  direction: ltr !important; /* Maintains English sentence punctuation placement */
+  margin-left: auto !important;
+  margin-right: 0 !important;
+}
+
+/* Premium Form overrides in RTL */
+[dir="rtl"] .form-control-premium {
+  text-align: right !important;
+}
+
+[dir="rtl"] .form-control-premium:focus ~ .form-label-premium,
+[dir="rtl"] .form-control-premium:not(:placeholder-shown) ~ .form-label-premium {
+  transform-origin: right center !important;
+}
+
+/* Breadcrumb RTL Alignment and Spacing */
+[dir="rtl"] .breadcrumb-item + .breadcrumb-item {
+  padding-left: 0 !important;
+  padding-right: 0.5rem !important;
+}
+
+[dir="rtl"] .breadcrumb-item + .breadcrumb-item::before {
+  float: right !important;
+  padding-right: 0 !important;
+  padding-left: 0.5rem !important;
+}
+
+/* List layout direction overrides for RTL when text is English */
+[dir="rtl"] ul:not(.footer-links):not(.nav-menu),
+[dir="rtl"] ol:not(.breadcrumb) {
+  direction: ltr !important;
+  text-align: right !important;
+  padding-left: 1.5rem !important;
+  padding-right: 0 !important;
+}
+
+[dir="rtl"] ul:not(.footer-links):not(.nav-menu) li,
+[dir="rtl"] ol:not(.breadcrumb) li {
+  direction: ltr !important;
+  text-align: right !important;
+}
+
+/* Center alignment overrides for RTL */
+[dir="rtl"] .text-center,
+[dir="rtl"] .text-center h1, [dir="rtl"] .text-center h2, [dir="rtl"] .text-center h3,
+[dir="rtl"] .text-center h4, [dir="rtl"] .text-center h5, [dir="rtl"] .text-center h6,
+[dir="rtl"] .text-center p, [dir="rtl"] .text-center li,
+[dir="rtl"] .text-sm-center,
+[dir="rtl"] .text-sm-center h1, [dir="rtl"] .text-sm-center h2, [dir="rtl"] .text-sm-center h3,
+[dir="rtl"] .text-sm-center h4, [dir="rtl"] .text-sm-center h5, [dir="rtl"] .text-sm-center h6,
+[dir="rtl"] .text-sm-center p, [dir="rtl"] .text-sm-center li,
+[dir="rtl"] .text-md-center,
+[dir="rtl"] .text-md-center h1, [dir="rtl"] .text-md-center h2, [dir="rtl"] .text-md-center h3,
+[dir="rtl"] .text-md-center h4, [dir="rtl"] .text-md-center h5, [dir="rtl"] .text-md-center h6,
+[dir="rtl"] .text-md-center p, [dir="rtl"] .text-md-center li,
+[dir="rtl"] .text-lg-center,
+[dir="rtl"] .text-lg-center h1, [dir="rtl"] .text-lg-center h2, [dir="rtl"] .text-lg-center h3,
+[dir="rtl"] .text-lg-center h4, [dir="rtl"] .text-lg-center h5, [dir="rtl"] .text-lg-center h6,
+[dir="rtl"] .text-lg-center p, [dir="rtl"] .text-lg-center li,
+[dir="rtl"] .text-xl-center,
+[dir="rtl"] .text-xl-center h1, [dir="rtl"] .text-xl-center h2, [dir="rtl"] .text-xl-center h3,
+[dir="rtl"] .text-xl-center h4, [dir="rtl"] .text-xl-center h5, [dir="rtl"] .text-xl-center h6,
+[dir="rtl"] .text-xl-center p, [dir="rtl"] .text-xl-center li,
+[dir="rtl"] .timeline-step,
+[dir="rtl"] .timeline-step h1, [dir="rtl"] .timeline-step h2, [dir="rtl"] .timeline-step h3,
+[dir="rtl"] .timeline-step h4, [dir="rtl"] .timeline-step h5, [dir="rtl"] .timeline-step h6,
+[dir="rtl"] .timeline-step p, [dir="rtl"] .timeline-step li,
+[dir="rtl"] .custom-file-upload,
+[dir="rtl"] .custom-file-upload h1, [dir="rtl"] .custom-file-upload h2, [dir="rtl"] .custom-file-upload h3,
+[dir="rtl"] .custom-file-upload h4, [dir="rtl"] .custom-file-upload h5, [dir="rtl"] .custom-file-upload h6,
+[dir="rtl"] .custom-file-upload p, [dir="rtl"] .custom-file-upload li,
+[dir="rtl"] .success-card,
+[dir="rtl"] .success-card h1, [dir="rtl"] .success-card h2, [dir="rtl"] .success-card h3,
+[dir="rtl"] .success-card h4, [dir="rtl"] .success-card h5, [dir="rtl"] .success-card h6,
+[dir="rtl"] .success-card p, [dir="rtl"] .success-card li {
+  text-align: center !important;
+}
+
+/* Customizer Sidebar padding swap for RTL scrollbar placement */
+[dir="rtl"] .customizer-sidebar[style*="overflow-y: auto"] {
+  padding-right: 24px !important;
+  padding-left: 39px !important;
+}
+
