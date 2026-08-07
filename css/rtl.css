@@ -201,7 +201,7 @@
 }
 
 /* List layout direction overrides for RTL when text is English */
-[dir="rtl"] ul:not(.footer-links):not(.nav-menu),
+[dir="rtl"] ul:not(.footer-links):not(.nav-menu):not(.dropdown-menu),
 [dir="rtl"] ol:not(.breadcrumb) {
   direction: ltr !important;
   text-align: right !important;
@@ -209,7 +209,7 @@
   padding-right: 0 !important;
 }
 
-[dir="rtl"] ul:not(.footer-links):not(.nav-menu) li,
+[dir="rtl"] ul:not(.footer-links):not(.nav-menu):not(.dropdown-menu) li,
 [dir="rtl"] ol:not(.breadcrumb) li {
   direction: ltr !important;
   text-align: right !important;
