@@ -71,6 +71,11 @@
   will-change: transform, opacity;
 }
 
+.reveal.active {
+  opacity: 1;
+  transform: none;
+}
+
 .reveal-fade-up {
   transform: translateY(50px);
 }
