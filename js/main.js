@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initButtonRipples();
   initDropdowns();
   initScrollToTop();
+  window.miniCart.init();
 });
 
 /* --- 1. Dropdown Menus --- */
@@ -141,7 +142,7 @@ function initScrollEffects() {
 
     // 2. Scroll Progress indicator
     if (progressBar) {
-      const windowHeight = document.documentElement.scrollHeight - window.documentElement.clientHeight;
+      const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
       const scrollPercentage = (currentScrollY / windowHeight) * 100;
       progressBar.style.width = scrollPercentage + '%';
     }
@@ -285,20 +286,169 @@ window.showToast = function(message, type = 'success') {
 window.miniCart = {
   items: JSON.parse(localStorage.getItem('cart_items')) || [],
   
+  init() {
+    // 1. Create and inject Cart Drawer and Overlay HTML
+    if (!document.querySelector('.cart-drawer')) {
+      const overlay = document.createElement('div');
+      overlay.className = 'cart-drawer-overlay';
+      document.body.appendChild(overlay);
+      
+      const drawer = document.createElement('div');
+      drawer.className = 'cart-drawer';
+      drawer.innerHTML = `
+        <div class="cart-drawer-header">
+          <h3 class="cart-drawer-title">YOUR CART (<span class="cart-drawer-count">0</span>)</h3>
+          <button class="cart-drawer-close" aria-label="Close Cart"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="cart-drawer-body"></div>
+        <div class="cart-drawer-footer">
+          <div class="cart-drawer-subtotal">
+            <span>Subtotal:</span>
+            <span class="cart-drawer-total-price">$0.00</span>
+          </div>
+          <div class="cart-drawer-actions">
+            <button class="btn-premium btn-outline-white w-100 justify-content-center btn-clear-cart">Clear Cart</button>
+            <button class="btn-premium btn-volt w-100 justify-content-center btn-checkout">Proceed to Checkout <i class="bi bi-arrow-right"></i></button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(drawer);
+      
+      // 2. Add Event Listeners for closing the cart drawer
+      overlay.addEventListener('click', () => this.close());
+      drawer.querySelector('.cart-drawer-close').addEventListener('click', () => this.close());
+      
+      // 3. Clear cart button
+      drawer.querySelector('.btn-clear-cart').addEventListener('click', () => this.clear());
+      
+      // 4. Checkout button
+      drawer.querySelector('.btn-checkout').addEventListener('click', () => {
+        if (this.items.length === 0) {
+          window.showToast('Your cart is empty!', 'error');
+          return;
+        }
+        window.showToast('Order placed successfully! Thank you for shopping.', 'success');
+        this.clear();
+        this.close();
+      });
+    }
+
+    // 5. Hijack Open Cart button clicks dynamically
+    document.querySelectorAll('[aria-label="Open Cart"]').forEach(btn => {
+      btn.removeAttribute('onclick'); // remove inline construction alert
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        this.open();
+      });
+    });
+
+    this.updateUI();
+  },
+
   addItem(id, name, price, img, quantity = 1) {
     const existing = this.items.find(item => item.id === id);
     if (existing) {
       existing.quantity += quantity;
     } else {
-      this.items.push({ id, name, price, img, quantity });
+      let imgPath = img || 'assets/images/cricket.png';
+      this.items.push({ id, name, price, img: imgPath, quantity });
     }
     this.save();
     this.updateUI();
     window.showToast(`${name} added to cart!`);
+    
+    // Automatically open cart drawer to show the added item
+    this.open();
+  },
+  
+  changeQuantity(id, delta) {
+    const item = this.items.find(item => item.id === id);
+    if (item) {
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        this.removeItem(id);
+        return;
+      }
+      this.save();
+      this.updateUI();
+    }
+  },
+  
+  removeItem(id) {
+    const item = this.items.find(item => item.id === id);
+    const name = item ? item.name : 'Item';
+    this.items = this.items.filter(item => item.id !== id);
+    this.save();
+    this.updateUI();
+    window.showToast(`${name} removed from cart.`, 'info');
+  },
+  
+  clear() {
+    this.items = [];
+    this.save();
+    this.updateUI();
+    window.showToast('Cart cleared.', 'info');
+  },
+  
+  open() {
+    this.render();
+    document.querySelector('.cart-drawer').classList.add('active');
+    document.querySelector('.cart-drawer-overlay').classList.add('active');
+    document.body.classList.add('no-scroll');
+  },
+  
+  close() {
+    document.querySelector('.cart-drawer').classList.remove('active');
+    document.querySelector('.cart-drawer-overlay').classList.remove('active');
+    document.body.classList.remove('no-scroll');
   },
   
   save() {
     localStorage.setItem('cart_items', JSON.stringify(this.items));
+  },
+  
+  render() {
+    const body = document.querySelector('.cart-drawer-body');
+    if (!body) return;
+    
+    if (this.items.length === 0) {
+      body.innerHTML = `
+        <div class="cart-empty-state">
+          <i class="bi bi-bag-x cart-empty-icon"></i>
+          <h4>Your Cart is Empty</h4>
+          <p class="text-secondary">Explore our shop to add premium athletic gear!</p>
+          <a href="shop.html" class="btn-premium btn-volt mt-2">Go to Shop <i class="bi bi-arrow-right"></i></a>
+        </div>
+      `;
+      const goShop = body.querySelector('a');
+      if (goShop) {
+        goShop.addEventListener('click', () => this.close());
+      }
+      return;
+    }
+    
+    body.innerHTML = this.items.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-img-container">
+          <img src="${item.img}" alt="${item.name}" class="cart-item-img" onerror="this.src='assets/images/cricket.png'">
+        </div>
+        <div class="cart-item-info">
+          <div>
+            <h4 class="cart-item-name">${item.name}</h4>
+            <div class="cart-item-price">$${(item.price * item.quantity).toFixed(2)}</div>
+          </div>
+          <div class="cart-item-controls">
+            <div class="cart-qty-selector">
+              <button class="cart-qty-btn qty-minus" onclick="window.miniCart.changeQuantity('${item.id}', -1)"><i class="bi bi-dash"></i></button>
+              <span class="cart-qty-val">${item.quantity}</span>
+              <button class="cart-qty-btn qty-plus" onclick="window.miniCart.changeQuantity('${item.id}', 1)"><i class="bi bi-plus"></i></button>
+            </div>
+            <button class="cart-item-remove" onclick="window.miniCart.removeItem('${item.id}')" title="Remove Item"><i class="bi bi-trash"></i></button>
+          </div>
+        </div>
+      </div>
+    `).join('');
   },
   
   updateUI() {
@@ -308,13 +458,24 @@ window.miniCart = {
       count.textContent = totalCount;
       count.style.display = totalCount > 0 ? 'flex' : 'none';
     });
+    
+    const drawerCount = document.querySelector('.cart-drawer-count');
+    if (drawerCount) {
+      drawerCount.textContent = totalCount;
+    }
+    
+    const totalPrice = document.querySelector('.cart-drawer-total-price');
+    if (totalPrice) {
+      const sum = this.items.reduce((acc, item) => acc + (item.price * item.quantity), 0);
+      totalPrice.textContent = `$${sum.toFixed(2)}`;
+    }
+    
+    const drawer = document.querySelector('.cart-drawer');
+    if (drawer && drawer.classList.contains('active')) {
+      this.render();
+    }
   }
 };
-
-// Initialize minicart UI counters
-window.addEventListener('load', () => {
-  window.miniCart.updateUI();
-});
 
 /* --- Scroll To Top Button --- */
 function initScrollToTop() {
