@@ -247,6 +247,9 @@ function initJerseyDesigner() {
     });
   }
 
+  const visualizerFront = document.getElementById('jersey-visualizer-front');
+  const visualizerBack = document.getElementById('jersey-visualizer-back');
+
   viewToggleBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       viewToggleBtns.forEach(b => b.classList.remove('active'));
@@ -255,8 +258,12 @@ function initJerseyDesigner() {
       const view = btn.dataset.view;
       if (view === 'front') {
         if (jersey3dCard) jersey3dCard.classList.remove('flipped');
+        if (visualizerFront) visualizerFront.style.display = 'block';
+        if (visualizerBack) visualizerBack.style.display = 'none';
       } else {
         if (jersey3dCard) jersey3dCard.classList.add('flipped');
+        if (visualizerFront) visualizerFront.style.display = 'none';
+        if (visualizerBack) visualizerBack.style.display = 'block';
       }
     });
   });

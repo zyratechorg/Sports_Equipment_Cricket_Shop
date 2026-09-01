@@ -57,6 +57,10 @@
                 <i class="bi bi-moon-fill theme-icon-dark"></i>
               </button>
               
+              <button class="btn-icon dir-toggle-btn" aria-label="Toggle Direction LTR/RTL" title="Toggle RTL / LTR Layout">
+                <i class="bi bi-translate"></i>
+              </button>
+              
               <button class="btn-icon" aria-label="Open Cart" onclick="window.showToast('Cart features are under construction', 'info')">
                 <i class="bi bi-bag-fill"></i>
                 <span class="badge-count cart-count">0</span>
@@ -73,13 +77,23 @@
           <i class="bi bi-moon-fill theme-icon-dark"></i>
         </button>
         
+        <!-- RTL Layout Toggle -->
+        <button class="btn-icon dir-toggle-btn d-none d-lg-flex" aria-label="Toggle Direction LTR/RTL" title="Toggle RTL / LTR Layout">
+          <i class="bi bi-translate"></i>
+        </button>
+        
         <!-- Cart Trigger -->
         <button class="btn-icon d-none d-lg-flex" aria-label="Open Cart" onclick="window.showToast('Cart features are under construction', 'info')">
           <i class="bi bi-bag-fill"></i>
           <span class="badge-count cart-count">0</span>
         </button>
         
-        <!-- Mobile Menu Toggle -->
+        <!-- Bulk Order Enquiry Button (Far Right Corner) -->
+        <button class="btn-bulk-enquiry d-none d-sm-inline-flex" onclick="window.openBulkOrderModal()">
+          <i class="bi bi-box-seam-fill"></i>
+          <span>Bulk Order</span>
+        </button>
+        
         <button class="btn-icon mobile-nav-toggle bi bi-list d-lg-none" aria-label="Toggle Menu"></button>
       </div>
     </div>
@@ -315,13 +329,7 @@
         <p class="m-0">© 2026 Sports Arena. All Rights Reserved.</p>
         
         <div class="footer-bottom-links">
-          <div class="lang-switcher">
-            <select aria-label="Language Selector" onchange="document.documentElement.setAttribute('dir', this.value === 'ar' ? 'rtl' : 'ltr')">
-              <option value="en">English (LTR)</option>
-              <option value="ar">العربية (RTL)</option>
-            </select>
-          </div>
-          <a href="#">Privacy Policy</a>
+<a href="#">Privacy Policy</a>
           <a href="#">Terms of Use</a>
         </div>
       </div>

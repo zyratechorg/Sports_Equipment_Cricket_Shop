@@ -1246,8 +1246,28 @@ body[data-theme="light"] .accordion-button::after {
 }
 
 /* Dark Container Overrides (for components with fixed dark backgrounds in light mode) */
-.always-dark-container .text-secondary {
-  color: #9ea4b5 !important; /* Forces light gray color for secondary text */
+.always-dark-container,
+.always-dark-card {
+  background-color: #161821 !important;
+  color: #ffffff !important;
+}
+.always-dark-container .text-secondary,
+.always-dark-card .text-secondary,
+.always-dark-container .small,
+.always-dark-card .small {
+  color: #9ea4b5 !important;
+}
+.always-dark-container h1, .always-dark-container h2, .always-dark-container h3,
+.always-dark-container h4, .always-dark-container h5, .always-dark-container h6,
+.always-dark-card h1, .always-dark-card h2, .always-dark-card h3,
+.always-dark-card h4, .always-dark-card h5, .always-dark-card h6 {
+  color: #ffffff !important;
+}
+.always-dark-container .badge,
+.always-dark-card .badge {
+  color: #e2f857 !important;
+  background-color: rgba(226, 248, 87, 0.15) !important;
+  border: 1px solid var(--accent-primary) !important;
 }
 
 .always-dark-container .btn-volt {
@@ -1261,6 +1281,82 @@ body[data-theme="light"] .accordion-button::after {
   color: var(--accent-volt) !important;
   border-color: var(--accent-volt) !important;
   box-shadow: var(--shadow-glow) !important;
+}
+
+/* --- RTL Layout Icon Button (Navbar) --- */
+.dir-toggle-btn.active-rtl {
+  background-color: var(--accent-secondary) !important;
+  color: #ffffff !important;
+  border-color: var(--accent-secondary) !important;
+  box-shadow: 0 0 10px rgba(255, 72, 0, 0.4);
+}
+
+/* --- Bulk Order Enquiry Button (Far Right Corner of Navbar) --- */
+.btn-bulk-enquiry {
+  background: var(--accent-gradient);
+  color: #0b0c10 !important;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 72, 0, 0.35);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+  white-space: nowrap;
+  text-decoration: none;
+  margin-left: 8px;
+}
+.btn-bulk-enquiry:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 20px rgba(255, 72, 0, 0.55);
+  color: #0b0c10 !important;
+}
+.btn-bulk-enquiry i {
+  font-size: 0.95rem;
+}
+
+/* Bulk Order Modal Custom Styling */
+.bulk-modal-content {
+  background: #12141d;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  color: #ffffff;
+}
+.bulk-modal-header {
+  border-bottom: 1px solid var(--border-color);
+  padding: 20px 24px;
+}
+.bulk-modal-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+.bulk-modal-close {
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: #ffffff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+.bulk-modal-close:hover {
+  background: rgba(255, 72, 0, 0.8);
 }
 
 

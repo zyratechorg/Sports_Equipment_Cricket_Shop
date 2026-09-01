@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initButtonRipples();
   initDropdowns();
   initScrollToTop();
+  initBulkOrderModal();
   window.miniCart.init();
 });
 
@@ -74,35 +75,56 @@ function initThemeSystem() {
 }
 
 /* --- Theme/Direction System (RTL Persistence) --- */
+/* --- Theme/Direction System (RTL Persistence) --- */
 function initDirectionSystem() {
   const savedDir = localStorage.getItem('dir') || 'ltr';
-  
-  // Set HTML direction attribute
   document.documentElement.setAttribute('dir', savedDir);
-  
-  // Find language selectors
+
+  const dirToggleBtns = document.querySelectorAll('.dir-toggle-btn');
   const langSelectors = document.querySelectorAll('select[aria-label="Language Selector"]');
+
+  updateDirUI(savedDir);
+
+  dirToggleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
+      const newDir = currentDir === 'rtl' ? 'ltr' : 'rtl';
+      
+      document.documentElement.setAttribute('dir', newDir);
+      localStorage.setItem('dir', newDir);
+      
+      updateDirUI(newDir);
+      
+      if (window.showToast) {
+        window.showToast(newDir === 'rtl' ? 'Switched to RTL Layout (Arabic)' : 'Switched to LTR Layout (English)', 'info');
+      }
+    });
+  });
+
   langSelectors.forEach(select => {
-    // Sync active selection in dropdown
-    select.value = savedDir === 'rtl' ? 'ar' : 'en';
-    
-    // Remove the inline onchange attribute to avoid conflicts
     select.removeAttribute('onchange');
-    
-    // Bind robust change listener
     select.addEventListener('change', function() {
       const newDir = this.value === 'ar' ? 'rtl' : 'ltr';
       document.documentElement.setAttribute('dir', newDir);
       localStorage.setItem('dir', newDir);
-      
-      // Sync all other selectors on the page
-      langSelectors.forEach(otherSelect => {
-        if (otherSelect !== this) {
-          otherSelect.value = this.value;
-        }
-      });
+      updateDirUI(newDir);
     });
   });
+
+  function updateDirUI(dir) {
+    langSelectors.forEach(select => {
+      select.value = dir === 'rtl' ? 'ar' : 'en';
+    });
+    dirToggleBtns.forEach(btn => {
+      if (dir === 'rtl') {
+        btn.classList.add('active-rtl');
+        btn.setAttribute('title', 'Switch to LTR Layout');
+      } else {
+        btn.classList.remove('active-rtl');
+        btn.setAttribute('title', 'Switch to RTL Layout');
+      }
+    });
+  }
 }
 
 /* --- 3. Custom Cursor (Desktop Only) --- */
@@ -545,3 +567,145 @@ function initScrollToTop() {
     });
   });
 }
+
+/* --- Bulk Order Enquiry Modal System --- */
+function initBulkOrderModal() {
+  if (document.getElementById('bulkOrderModal')) return;
+
+  const modalHtml = `
+  <div class="modal fade" id="bulkOrderModal" tabindex="-1" aria-labelledby="bulkOrderModalLabel" aria-hidden="true" style="backdrop-filter: blur(8px); z-index: 1055;">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content bulk-modal-content">
+        <div class="modal-header bulk-modal-header d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="modal-title bulk-modal-title h4 mb-1" id="bulkOrderModalLabel">
+              <i class="bi bi-box-seam-fill me-2" style="color: var(--accent-secondary);"></i> BULK ORDER ENQUIRY
+            </h5>
+            <p class="text-secondary small mb-0">Get exclusive volume discounts, custom team printing & wholesale B2B pricing.</p>
+          </div>
+          <button type="button" class="bulk-modal-close" aria-label="Close" onclick="window.closeBulkOrderModal()">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="bulkOrderForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label text-uppercase small text-secondary fw-bold mb-1">Full Name *</label>
+                <input type="text" class="form-control bg-dark border-secondary text-white p-2" placeholder="e.g. Rahul Sharma" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-uppercase small text-secondary fw-bold mb-1">Business Email *</label>
+                <input type="email" class="form-control bg-dark border-secondary text-white p-2" placeholder="name@club.com" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-uppercase small text-secondary fw-bold mb-1">Phone / WhatsApp *</label>
+                <input type="tel" class="form-control bg-dark border-secondary text-white p-2" placeholder="+91 98765 43210" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-uppercase small text-secondary fw-bold mb-1">Club / Organization Name</label>
+                <input type="text" class="form-control bg-dark border-secondary text-white p-2" placeholder="e.g. Apex Sports Academy">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-uppercase small text-secondary fw-bold mb-1">Equipment Category *</label>
+                <select class="form-select bg-dark border-secondary text-white p-2" required>
+                  <option value="" selected disabled>Select Category</option>
+                  <option value="Cricket Bats & Protective Gear">Cricket Bats & Protective Gear</option>
+                  <option value="Custom Team Jerseys & Apparel">Custom Team Jerseys & Apparel</option>
+                  <option value="Training & Fitness Equipment">Training & Fitness Equipment</option>
+                  <option value="Sports Balls & Match Supplies">Sports Balls & Match Supplies</option>
+                  <option value="Complete Academy Kit Combo">Complete Academy Kit Combo</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label text-uppercase small text-secondary fw-bold mb-1">Estimated Quantity *</label>
+                <select class="form-select bg-dark border-secondary text-white p-2" required>
+                  <option value="10 - 25 units">10 - 25 units</option>
+                  <option value="25 - 50 units">25 - 50 units</option>
+                  <option value="50 - 100 units">50 - 100 units</option>
+                  <option value="100+ units">100+ Bulk Units</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label text-uppercase small text-secondary fw-bold mb-1">Requirements & Order Notes</label>
+                <textarea class="form-control bg-dark border-secondary text-white p-2" rows="3" placeholder="Specify sizes, custom logo printing, target delivery date, or brand preferences..."></textarea>
+              </div>
+              <div class="col-12 mt-4 text-end">
+                <button type="button" class="btn btn-outline-light me-2 px-4" onclick="window.closeBulkOrderModal()">Cancel</button>
+                <button type="submit" class="btn-bulk-enquiry px-4 py-2" style="font-size: 0.9rem;">
+                  Submit Enquiry <i class="bi bi-send-fill ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  document.body.insertAdjacentHTML('beforeend', modalHtml);
+
+  const form = document.getElementById('bulkOrderForm');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status"></span>Submitting...';
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+        window.closeBulkOrderModal();
+        if (window.showToast) {
+          window.showToast('Bulk enquiry submitted successfully! Our B2B sports specialist will contact you within 24 hours.', 'success');
+        } else {
+          alert('Bulk enquiry submitted successfully! Our B2B sports specialist will contact you within 24 hours.');
+        }
+        form.reset();
+      }, 900);
+    });
+  }
+}
+
+window.openBulkOrderModal = function() {
+  const modalEl = document.getElementById('bulkOrderModal');
+  if (!modalEl) return;
+  if (window.bootstrap && window.bootstrap.Modal) {
+    const modal = window.bootstrap.Modal.getOrCreateInstance(modalEl);
+    modal.show();
+  } else {
+    modalEl.classList.add('show');
+    modalEl.style.display = 'block';
+    document.body.classList.add('modal-open');
+    let backdrop = document.querySelector('.modal-backdrop');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.className = 'modal-backdrop fade show';
+      document.body.appendChild(backdrop);
+    }
+  }
+};
+
+window.closeBulkOrderModal = function() {
+  const modalEl = document.getElementById('bulkOrderModal');
+  if (!modalEl) return;
+  if (window.bootstrap && window.bootstrap.Modal) {
+    const modal = window.bootstrap.Modal.getInstance(modalEl);
+    if (modal) modal.hide();
+    else modalEl.classList.remove('show'), modalEl.style.display = 'none';
+  }
+  modalEl.classList.remove('show');
+  modalEl.style.display = 'none';
+  document.body.classList.remove('modal-open');
+  const backdrop = document.querySelector('.modal-backdrop');
+  if (backdrop) backdrop.remove();
+};
+
+window.changeHome1JerseyColor = function(color) {
+  const jerseyBody = document.getElementById('home1-jersey-body');
+  if (jerseyBody) {
+    jerseyBody.style.fill = color;
+  }
+};
